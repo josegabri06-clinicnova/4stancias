@@ -1,0 +1,25 @@
+{
+  "name": "4 STANCIAS - Admin",
+  "short_name": "4 STANCIAS",
+  "description": "Panel de administración de 4 STANCIAS Flex Living Murcia",
+  "start_url": "/admin",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#D97706",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "https://static.readdy.ai/image/0b264fabe3cbe6b589542eff2ec9fe25/85acab8be7e8c77b0a6a426ab60daa24.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://static.readdy.ai/image/0b264fabe3cbe6b589542eff2ec9fe25/85acab8be7e8c77b0a6a426ab60daa24.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

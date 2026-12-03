@@ -1,0 +1,11 @@
+User-agent: *
+Disallow: /admin
+Disallow: /admin/
+
+Allow: /
+Allow: /moreras
+Allow: /casa-norias-22
+Allow: /casa-boutique-casino
+Allow: /preguntas-frecuentes
+
+Sitemap: https://www.4stancias.com/sitemap.xml
