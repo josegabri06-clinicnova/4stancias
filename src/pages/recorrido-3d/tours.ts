@@ -41,8 +41,7 @@ const L = 1600;
 const S = 1066;
 const m8 = (file: string) => img('moreras-8', file);
 const m12 = (file: string) => img('moreras-12', file);
-// Fotos que ya usa la web en la página de Moreras
-const web = (id: string) => `https://static.readdy.ai/image/0b264fabe3cbe6b589542eff2ec9fe25/${id}.jpeg`;
+const m13 = (file: string) => img('moreras-13', file);
 
 export const tours: Tour[] = [
   {
@@ -249,30 +248,140 @@ export const tours: Tour[] = [
     slug: 'moreras-13',
     name: 'Moreras 13',
     area: 'El Puntal, Murcia · 40 m²',
-    start: 'dormitorio',
+    start: 'entrada',
     idealista: 'https://www.idealista.com/inmueble/109141144/',
     scenes: [
       {
-        id: 'dormitorio', title: 'Dormitorio', img: web('4581d7ec3eb35abe3e2048031189a4eb'), w: 2000, h: 1333,
+        id: 'entrada', title: 'Entrada y salón', img: m13('entrada'), w: L, h: S,
         hotspots: [
-          { x: 0.24, y: 0.55, to: 'salon', label: 'Salón' },
+          { x: 0.29, y: 0.62, to: 'escritorio', label: 'Escritorio' },
+          { x: 0.6, y: 0.7, to: 'salon-entrada', label: 'Salón' },
         ],
       },
       {
-        id: 'salon', title: 'Salón', img: web('b4c553df8c4d6ca48cd9a075a6403b67'), w: 2000, h: 1333,
+        id: 'salon-entrada', title: 'Salón', img: m13('salon-entrada'), w: L, h: S,
         hotspots: [
-          { x: 0.28, y: 0.48, to: 'dormitorio', label: 'Dormitorio' },
+          { x: 0.37, y: 0.55, to: 'entrada', label: 'Puerta de entrada' },
+          { x: 0.53, y: 0.63, to: 'escritorio', label: 'Escritorio' },
         ],
       },
       {
-        id: 'cocina', title: 'Cocina', img: web('fe2eefa3691e5ca44f313f0b951aecc5'), w: 2000, h: 1333,
+        id: 'escritorio', title: 'Escritorio', img: m13('escritorio'), w: L, h: S,
         hotspots: [
-          { x: 0.32, y: 0.6, to: 'salon', label: 'Salón' },
+          { x: 0.75, y: 0.7, to: 'salon', label: 'Salón' },
         ],
       },
       {
-        id: 'bano', title: 'Baño', img: web('00dbde3b36610482cedad92127dfb4c5'), w: 2000, h: 1333,
-        hotspots: [],
+        id: 'salon', title: 'Salón y cocina', img: m13('salon'), w: L, h: S,
+        hotspots: [
+          { x: 0.68, y: 0.6, to: 'cocina', label: 'Cocina' },
+          { x: 0.79, y: 0.52, to: 'armario', label: 'Dormitorio' },
+          { x: 0.9, y: 0.66, to: 'comedor', label: 'Mesa' },
+        ],
+      },
+      {
+        id: 'salon-fondo', title: 'Salón, vista al fondo', img: m13('salon-fondo'), w: L, h: S,
+        hotspots: [
+          { x: 0.42, y: 0.58, to: 'cocina-frontal', label: 'Cocina y dormitorio' },
+          { x: 0.56, y: 0.68, to: 'comedor', label: 'Mesa' },
+        ],
+      },
+      {
+        id: 'comedor', title: 'Mesa, vista a la entrada', img: m13('comedor'), w: L, h: S,
+        hotspots: [
+          { x: 0.44, y: 0.55, to: 'entrada', label: 'Entrada' },
+          { x: 0.6, y: 0.64, to: 'salon', label: 'Salón' },
+        ],
+      },
+      {
+        id: 'cocina-salon', title: 'Cocina, vista al salón', img: m13('cocina-salon'), w: L, h: S,
+        hotspots: [
+          { x: 0.12, y: 0.55, to: 'entrada', label: 'Entrada' },
+          { x: 0.33, y: 0.65, to: 'salon', label: 'Salón' },
+        ],
+      },
+      {
+        id: 'cocina', title: 'Cocina', img: m13('cocina'), w: L, h: S,
+        hotspots: [
+          { x: 0.1, y: 0.6, to: 'salon-fondo', label: 'Salón' },
+          { x: 0.71, y: 0.62, to: 'armario', label: 'Dormitorio' },
+          { x: 0.79, y: 0.45, to: 'bano-lavadora', label: 'Baño' },
+        ],
+      },
+      {
+        id: 'cocina-frontal', title: 'Cocina y separador', img: m13('cocina-frontal'), w: L, h: S,
+        hotspots: [
+          { x: 0.6, y: 0.43, to: 'bano-puerta', label: 'Baño' },
+          { x: 0.62, y: 0.66, to: 'cama', label: 'Dormitorio' },
+          { x: 0.82, y: 0.72, to: 'comedor', label: 'Mesa' },
+        ],
+      },
+      {
+        id: 'cocina-dormitorio', title: 'Cocina, vista al dormitorio', img: m13('cocina-dormitorio'), w: L, h: S,
+        hotspots: [
+          { x: 0.3, y: 0.6, to: 'detalle-cocina', label: 'Ver de cerca', kind: 'look' },
+          { x: 0.82, y: 0.62, to: 'cama', label: 'Dormitorio' },
+        ],
+      },
+      {
+        id: 'detalle-cocina', title: 'Detalle de la cocina', img: m13('detalle-cocina'), w: L, h: S,
+        hotspots: [
+          { x: 0.5, y: 0.68, to: 'cocina-dormitorio', label: 'Volver' },
+        ],
+      },
+      {
+        id: 'armario', title: 'Dormitorio y armario', img: m13('armario'), w: L, h: S,
+        hotspots: [
+          { x: 0.84, y: 0.55, to: 'bano-lavadora', label: 'Baño' },
+          { x: 0.42, y: 0.66, to: 'dormitorio-entrada', label: 'Mirar hacia la entrada' },
+        ],
+      },
+      {
+        id: 'cama', title: 'Cama', img: m13('cama'), w: L, h: S,
+        hotspots: [
+          { x: 0.08, y: 0.5, to: 'cocina-dormitorio', label: 'Cocina' },
+          { x: 0.9, y: 0.5, to: 'armario', label: 'Armario' },
+        ],
+      },
+      {
+        id: 'dormitorio-entrada', title: 'Dormitorio, vista a la entrada', img: m13('dormitorio-entrada'), w: L, h: S,
+        hotspots: [
+          { x: 0.43, y: 0.52, to: 'entrada', label: 'Entrada' },
+          { x: 0.58, y: 0.6, to: 'cocina-dormitorio', label: 'Cocina' },
+        ],
+      },
+      {
+        id: 'dormitorio', title: 'Dormitorio', img: m13('dormitorio'), w: S, h: L,
+        hotspots: [
+          { x: 0.2, y: 0.5, to: 'entrada', label: 'Entrada' },
+          { x: 0.45, y: 0.6, to: 'cocina', label: 'Cocina' },
+        ],
+      },
+      {
+        id: 'bano-lavadora', title: 'Baño', img: m13('bano-lavadora'), w: L, h: S,
+        hotspots: [
+          { x: 0.25, y: 0.55, to: 'ducha', label: 'Ducha' },
+          { x: 0.48, y: 0.6, to: 'lavabo', label: 'Lavabo', kind: 'look' },
+        ],
+      },
+      {
+        id: 'bano-puerta', title: 'Baño, vista a la puerta', img: m13('bano-puerta'), w: L, h: S,
+        hotspots: [
+          { x: 0.37, y: 0.6, to: 'lavabo', label: 'Lavabo', kind: 'look' },
+          { x: 0.86, y: 0.5, to: 'armario', label: 'Dormitorio' },
+        ],
+      },
+      {
+        id: 'lavabo', title: 'Lavabo', img: m13('lavabo'), w: L, h: S,
+        hotspots: [
+          { x: 0.25, y: 0.5, to: 'ducha', label: 'Ducha' },
+        ],
+      },
+      {
+        id: 'ducha', title: 'Ducha', img: m13('ducha'), w: L, h: S,
+        hotspots: [
+          { x: 0.85, y: 0.62, to: 'bano-puerta', label: 'Salir del baño' },
+        ],
       },
     ],
   },
