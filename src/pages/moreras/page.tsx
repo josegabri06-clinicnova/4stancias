@@ -76,6 +76,7 @@ export default function MorerasPage() {
   const properties = [
     {
       name: 'MORERAS 8',
+      tour: 'moreras-8',
       images: [
         'https://static.readdy.ai/image/0b264fabe3cbe6b589542eff2ec9fe25/e8b28b1ee173ea8b3985d711e666b95f.jpeg',
         'https://static.readdy.ai/image/0b264fabe3cbe6b589542eff2ec9fe25/5c77d6f5e61af9bb83719c3769d10790.jpeg',
@@ -440,6 +441,15 @@ export default function MorerasPage() {
                         <i className="ri-calendar-check-line mr-2"></i>
                         Consultar disponibilidad
                       </button>
+                      {property.tour && (
+                        <Link
+                          to={`/recorrido-3d/${property.tour}`}
+                          className="w-full px-6 py-3 bg-gray-900 text-white rounded-xl font-medium hover:bg-gray-800 transition-all duration-300 text-center whitespace-nowrap cursor-pointer"
+                        >
+                          <i className="ri-door-open-line mr-2"></i>
+                          Recorrido 3D
+                        </Link>
+                      )}
                       <a 
                         href={property.url}
                         target="_blank"

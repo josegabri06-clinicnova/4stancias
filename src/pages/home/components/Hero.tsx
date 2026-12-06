@@ -61,6 +61,14 @@ export default function Hero() {
                 Alojamientos
               </a>
               <Link
+                to="/recorrido-3d"
+                className={`font-medium transition-colors cursor-pointer whitespace-nowrap ${
+                  scrolled ? 'text-gray-700 hover:text-[#D4735E]' : 'text-white hover:text-white/80'
+                }`}
+              >
+                Recorrido 3D
+              </Link>
+              <Link
                 to="/preguntas-frecuentes"
                 className={`font-medium transition-colors cursor-pointer whitespace-nowrap ${
                   scrolled ? 'text-gray-700 hover:text-[#D4735E]' : 'text-white hover:text-white/80'
@@ -123,6 +131,15 @@ export default function Hero() {
                 >
                   Alojamientos
                 </a>
+                <Link
+                  to="/recorrido-3d"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`font-medium transition-colors cursor-pointer whitespace-nowrap px-4 py-2 ${
+                    scrolled ? 'text-gray-700 hover:text-[#D4735E]' : 'text-white hover:text-white/80'
+                  }`}
+                >
+                  Recorrido 3D
+                </Link>
                 <Link
                   to="/preguntas-frecuentes"
                   onClick={() => setMobileMenuOpen(false)}
