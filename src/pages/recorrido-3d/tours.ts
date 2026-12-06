@@ -40,6 +40,8 @@ const img = (slug: string, file: string) =>
 const L = 1600;
 const S = 1066;
 const m8 = (file: string) => img('moreras-8', file);
+// Fotos que ya usa la web en la página de Moreras
+const web = (id: string) => `https://static.readdy.ai/image/0b264fabe3cbe6b589542eff2ec9fe25/${id}.jpeg`;
 
 export const tours: Tour[] = [
   {
@@ -158,14 +160,77 @@ export const tours: Tour[] = [
       },
     ],
   },
+  {
+    slug: 'moreras-12',
+    name: 'Moreras 12',
+    area: 'El Puntal, Murcia · 40 m²',
+    start: 'dormitorio',
+    idealista: 'https://www.idealista.com/inmueble/109140761/',
+    scenes: [
+      {
+        id: 'dormitorio', title: 'Dormitorio', img: web('21377f01c9c1108037fd1c983fd87dc3'), w: 2000, h: 1333,
+        hotspots: [
+          { x: 0.37, y: 0.45, to: 'cocina', label: 'Cocina' },
+          { x: 0.13, y: 0.6, to: 'salon', label: 'Salón' },
+        ],
+      },
+      {
+        id: 'cocina', title: 'Cocina', img: web('c8057d3a33ada90bbb13ef0fcb003389'), w: 1333, h: 2000,
+        hotspots: [
+          { x: 0.84, y: 0.48, to: 'dormitorio', label: 'Dormitorio' },
+        ],
+      },
+      {
+        id: 'salon', title: 'Salón', img: web('b97136cb13020afb1c20668020942d5b'), w: 2000, h: 1333,
+        hotspots: [
+          { x: 0.87, y: 0.42, to: 'dormitorio', label: 'Dormitorio' },
+        ],
+      },
+      {
+        id: 'bano', title: 'Baño', img: web('bea865e42dad3d4f70583f4ed46f8a6d'), w: 2000, h: 1333,
+        hotspots: [
+          { x: 0.74, y: 0.57, to: 'dormitorio', label: 'Salir' },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'moreras-13',
+    name: 'Moreras 13',
+    area: 'El Puntal, Murcia · 40 m²',
+    start: 'dormitorio',
+    idealista: 'https://www.idealista.com/inmueble/109141144/',
+    scenes: [
+      {
+        id: 'dormitorio', title: 'Dormitorio', img: web('4581d7ec3eb35abe3e2048031189a4eb'), w: 2000, h: 1333,
+        hotspots: [
+          { x: 0.24, y: 0.55, to: 'salon', label: 'Salón' },
+        ],
+      },
+      {
+        id: 'salon', title: 'Salón', img: web('b4c553df8c4d6ca48cd9a075a6403b67'), w: 2000, h: 1333,
+        hotspots: [
+          { x: 0.28, y: 0.48, to: 'dormitorio', label: 'Dormitorio' },
+        ],
+      },
+      {
+        id: 'cocina', title: 'Cocina', img: web('fe2eefa3691e5ca44f313f0b951aecc5'), w: 2000, h: 1333,
+        hotspots: [
+          { x: 0.32, y: 0.6, to: 'salon', label: 'Salón' },
+        ],
+      },
+      {
+        id: 'bano', title: 'Baño', img: web('00dbde3b36610482cedad92127dfb4c5'), w: 2000, h: 1333,
+        hotspots: [],
+      },
+    ],
+  },
 ];
 
 export const listings: TourListing[] = [
   { slug: 'moreras-8', name: 'Moreras 8', area: 'El Puntal, Murcia', available: true },
-  { slug: 'moreras-12', name: 'Moreras 12', area: 'El Puntal, Murcia', available: false },
-  { slug: 'moreras-13', name: 'Moreras 13', area: 'El Puntal, Murcia', available: false },
-  { slug: 'casa-norias-22', name: 'Casa Norias 22', area: 'San Antón, Murcia', available: false },
-  { slug: 'casa-boutique-casino', name: 'Casa Boutique Casino', area: 'Espinardo, Murcia', available: false },
+  { slug: 'moreras-12', name: 'Moreras 12', area: 'El Puntal, Murcia', available: true },
+  { slug: 'moreras-13', name: 'Moreras 13', area: 'El Puntal, Murcia', available: true },
 ];
 
 export const getTour = (slug?: string) => tours.find((t) => t.slug === slug);

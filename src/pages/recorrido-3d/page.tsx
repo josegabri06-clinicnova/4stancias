@@ -36,7 +36,7 @@ export default function Recorrido3DPage() {
             </Link>
             <div className="hidden md:flex items-center gap-6 lg:gap-8">
               <Link to="/" className="font-medium text-gray-700 hover:text-[#D4735E] transition-colors whitespace-nowrap">Inicio</Link>
-              <Link to="/moreras" className="font-medium text-gray-700 hover:text-[#D4735E] transition-colors whitespace-nowrap">Moreras</Link>
+              <Link to="/moreras" className="font-medium text-gray-700 hover:text-[#D4735E] transition-colors whitespace-nowrap"><i className="ri-arrow-left-line mr-1"></i>Volver a Moreras</Link>
               <span className="font-medium text-[#D4735E] whitespace-nowrap">Recorrido 3D</span>
               <Link to="/#contacto" className="px-6 py-2.5 rounded-full font-medium bg-[#D4735E] text-white hover:bg-[#C26550] transition-all whitespace-nowrap">Contacto</Link>
             </div>
@@ -47,7 +47,7 @@ export default function Recorrido3DPage() {
           {mobileMenuOpen && (
             <div className="md:hidden mt-4 pb-2 flex flex-col gap-2">
               <Link to="/" className="font-medium px-4 py-2 text-gray-700">Inicio</Link>
-              <Link to="/moreras" className="font-medium px-4 py-2 text-gray-700">Moreras</Link>
+              <Link to="/moreras" className="font-medium px-4 py-2 text-gray-700">Volver a Moreras</Link>
               <Link to="/#contacto" className="mx-4 px-6 py-2.5 rounded-full font-medium text-center bg-[#D4735E] text-white">Contacto</Link>
             </div>
           )}
@@ -92,8 +92,8 @@ export default function Recorrido3DPage() {
         {/* Alojamientos */}
         <section className="px-4 md:px-6 py-12 md:py-16">
           <div className="max-w-7xl mx-auto">
-            <h2 className="text-2xl md:text-3xl font-serif text-gray-800 mb-6">Elige alojamiento</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            <h2 className="text-2xl md:text-3xl font-serif text-gray-800 mb-6">Otros lofts de Moreras</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {listings.map((l) => {
                 const t = getTour(l.slug);
                 const active = l.slug === tour.slug;

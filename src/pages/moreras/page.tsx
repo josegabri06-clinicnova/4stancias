@@ -91,6 +91,7 @@ export default function MorerasPage() {
     },
     {
       name: 'MORERAS 12',
+      tour: 'moreras-12',
       images: [
         'https://static.readdy.ai/image/0b264fabe3cbe6b589542eff2ec9fe25/21377f01c9c1108037fd1c983fd87dc3.jpeg',
         'https://static.readdy.ai/image/0b264fabe3cbe6b589542eff2ec9fe25/c8057d3a33ada90bbb13ef0fcb003389.jpeg',
@@ -105,6 +106,7 @@ export default function MorerasPage() {
     },
     {
       name: 'MORERAS 13',
+      tour: 'moreras-13',
       images: [
         'https://static.readdy.ai/image/0b264fabe3cbe6b589542eff2ec9fe25/4581d7ec3eb35abe3e2048031189a4eb.jpeg',
         'https://static.readdy.ai/image/0b264fabe3cbe6b589542eff2ec9fe25/b4c553df8c4d6ca48cd9a075a6403b67.jpeg',
@@ -441,15 +443,6 @@ export default function MorerasPage() {
                         <i className="ri-calendar-check-line mr-2"></i>
                         Consultar disponibilidad
                       </button>
-                      {property.tour && (
-                        <Link
-                          to={`/recorrido-3d/${property.tour}`}
-                          className="w-full px-6 py-3 bg-gray-900 text-white rounded-xl font-medium hover:bg-gray-800 transition-all duration-300 text-center whitespace-nowrap cursor-pointer"
-                        >
-                          <i className="ri-door-open-line mr-2"></i>
-                          Recorrido 3D
-                        </Link>
-                      )}
                       <a 
                         href={property.url}
                         target="_blank"
@@ -459,6 +452,13 @@ export default function MorerasPage() {
                         <i className="ri-external-link-line mr-1"></i>
                         Ver en Idealista
                       </a>
+                      <Link
+                        to={`/recorrido-3d/${property.tour}`}
+                        className="w-full px-6 py-3 bg-gray-900 text-white rounded-xl font-medium hover:bg-gray-800 transition-all duration-300 text-center whitespace-nowrap cursor-pointer text-sm"
+                      >
+                        <i className="ri-door-open-line mr-1"></i>
+                        Recorrido 3D
+                      </Link>
                     </div>
                   </div>
                 </div>
