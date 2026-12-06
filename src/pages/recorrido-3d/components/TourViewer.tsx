@@ -172,7 +172,10 @@ export default function TourViewer({ tour }: { tour: Tour }) {
         <div className="relative w-full h-full tour-breathe">
           <img src={scene.img} alt={scene.title} draggable={false} className="w-full h-full object-cover select-none pointer-events-none" />
           {role === 'current' &&
-            scene.hotspots.map((h, i) => (
+            scene.hotspots.map((h, i) => {
+              const sx = left + h.x * L.sw;
+              if (sx < 56 || sx > box.w - 56) return null;
+              return (
               <button
                 key={i}
                 type="button"
@@ -192,7 +195,8 @@ export default function TourViewer({ tour }: { tour: Tour }) {
                   {h.label}
                 </span>
               </button>
-            ))}
+              );
+            })}
         </div>
       </div>
     );
@@ -258,9 +262,9 @@ export default function TourViewer({ tour }: { tour: Tour }) {
         const off = (box.w - L.sw) / 2 + clamp(pan.x, L.maxX);
         const out = sc.hotspots
           .map((h) => ({ h, sx: off + h.x * L.sw }))
-          .filter((o) => o.sx < 20 || o.sx > box.w - 20);
+          .filter((o) => o.sx < 56 || o.sx > box.w - 56);
         return ['left', 'right'].map((side) => {
-          const list = out.filter((o) => (side === 'left' ? o.sx < 20 : o.sx > box.w - 20));
+          const list = out.filter((o) => (side === 'left' ? o.sx < 56 : o.sx > box.w - 56));
           if (!list.length) return null;
           return (
             <div key={side} className={`absolute top-1/2 -translate-y-1/2 ${side === 'left' ? 'left-2' : 'right-2'} flex flex-col gap-2`}>
@@ -282,7 +286,7 @@ export default function TourViewer({ tour }: { tour: Tour }) {
       })()}
 
       {hint && (
-        <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-1/2 mt-24 md:mt-32 px-4 py-2 rounded-full bg-black/60 text-white text-xs md:text-sm text-center">
+        <div className="pointer-events-none absolute left-1/2 -translate-x-1/2 top-16 md:top-20 px-4 py-2 rounded-full bg-black/60 text-white text-xs md:text-sm text-center">
           Pincha en las puertas para avanzar · arrastra para mirar
         </div>
       )}
