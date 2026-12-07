@@ -1,9 +1,42 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, Suspense, lazy } from 'react';
 import { Link } from 'react-router-dom';
+import { gsap, useScrollProgress, usePrefersReducedMotion, hasWebGL } from '@/components/three/scroll';
+
+const HeroCanvas = lazy(() => import('./three/HeroScene'));
 
 export default function Hero() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const bgRef = useRef<HTMLDivElement>(null);
+  const copyRef = useRef<HTMLDivElement>(null);
+  const reduced = usePrefersReducedMotion();
+  const [webgl, setWebgl] = useState(false);
+  useEffect(() => setWebgl(hasWebGL()), []);
+
+  // progreso 0→1 mientras el hero sale de pantalla: los objetos 3D salen volando
+  const heroProgress = useScrollProgress(headerRef, 'top top', 'bottom top');
+
+  useEffect(() => {
+    if (reduced || !headerRef.current) return;
+    const ctx = gsap.context(() => {
+      // entrada del titular
+      gsap.from('[data-hero-in]', {
+        y: 50, opacity: 0, filter: 'blur(8px)', duration: 1.3, ease: 'power3.out', stagger: 0.15, delay: 0.2,
+        clearProps: 'filter',
+      });
+      // parallax del fondo + el texto se desvanece al bajar
+      gsap.to(bgRef.current, {
+        yPercent: 25, scale: 1.12, ease: 'none',
+        scrollTrigger: { trigger: headerRef.current, start: 'top top', end: 'bottom top', scrub: true },
+      });
+      gsap.to(copyRef.current, {
+        yPercent: -40, opacity: 0, ease: 'none',
+        scrollTrigger: { trigger: headerRef.current, start: 'top top', end: '80% top', scrub: true },
+      });
+    }, headerRef);
+    return () => ctx.revert();
+  }, [reduced]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -23,7 +56,7 @@ export default function Hero() {
   };
 
   return (
-    <header className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <header ref={headerRef} className="relative min-h-screen flex items-center justify-center overflow-hidden">
       {/* Navbar */}
       <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled ? 'bg-white shadow-md' : 'bg-transparent'
@@ -161,7 +194,7 @@ export default function Hero() {
       </nav>
 
       <h1 className="sr-only">4 STANCIAS - Flex Living en Murcia</h1>
-      <div className="absolute inset-0">
+ <div ref={bgRef} className="absolute inset-0 will-change-transform">
         <img 
           src="https://static.readdy.ai/image/0b264fabe3cbe6b589542eff2ec9fe25/941ee7a4e08c53ca0a731883fbc4272b.png"
           alt="4 STANCIAS - Flex Living en Murcia"
@@ -170,20 +203,37 @@ export default function Hero() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70"></div>
       </div>
 
-      <div className="relative z-10 text-center px-4 md:px-6 max-w-5xl w-full">
-        <h2 className="text-4xl md:text-7xl font-serif text-white mb-4 md:mb-6 drop-shadow-2xl">
+      {/* Objetos 3D modelados en Blender: flotan y salen volando al hacer scroll */}
+      {webgl && !reduced && (
+        <div className="absolute inset-0 z-[5] pointer-events-none" aria-hidden="true">
+          <Suspense fallback={null}>
+            <HeroCanvas progress={heroProgress} />
+          </Suspense>
+        </div>
+      )}
+
+      <div ref={copyRef} className="relative z-10 text-center px-4 md:px-6 max-w-5xl w-full">
+        <h2 data-hero-in className="text-4xl md:text-7xl font-serif text-white mb-4 md:mb-6 drop-shadow-2xl">
           Una nueva forma de vivir en Murcia
         </h2>
-        <p className="text-lg md:text-2xl text-white mb-8 md:mb-12 font-light drop-shadow-lg">
+        <p data-hero-in className="text-lg md:text-2xl text-white mb-8 md:mb-12 font-light drop-shadow-lg">
           Alojamientos flexibles, totalmente equipados y sin complicaciones
         </p>
         <a 
-          href="#flex-living"
-          onClick={(e) => scrollToSection(e, 'flex-living')}
+          data-hero-in
+          href="#tu-loft"
+          onClick={(e) => scrollToSection(e, 'tu-loft')}
           className="inline-block px-6 md:px-10 py-3 md:py-4 bg-[#D4735E] text-white rounded-full font-medium text-sm md:text-base hover:bg-[#C26550] transition-all duration-300 hover:shadow-2xl whitespace-nowrap cursor-pointer"
         >
           Descubre el Flex Living
         </a>
+      </div>
+
+      {/* indicador de scroll */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-white/80 pointer-events-none">
+        <span className="w-6 h-10 rounded-full border-2 border-white/70 flex justify-center pt-2">
+          <span className="w-1 h-2 rounded-full bg-white animate-bounce" />
+        </span>
       </div>
     </header>
   );

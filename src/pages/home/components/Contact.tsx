@@ -1,5 +1,7 @@
 import { useState, FormEvent } from 'react';
 
+import SectionModel from '@/components/three/SectionModel';
+
 export default function Contact() {
   const [formData, setFormData] = useState({
     nombre: '',
@@ -42,8 +44,10 @@ export default function Contact() {
   };
 
   return (
-    <section id="contacto" className="py-16 md:py-32 px-4 md:px-6 bg-gradient-to-br from-[#F5E6D3] to-[#E8D4C0]">
-      <div className="max-w-5xl mx-auto">
+    <section id="contacto" className="relative overflow-hidden py-16 md:py-32 px-4 md:px-6 bg-gradient-to-br from-[#F5E6D3] to-[#E8D4C0]">
+      {/* Llave 3D (Blender): tu llave te espera */}
+      <SectionModel url="/models/key.glb" className="hidden md:block absolute top-4 left-8 w-80 h-80 z-0" scale={1.3} turns={1} tilt={[0.3, 0, -0.5]} />
+      <div className="relative z-10 max-w-5xl mx-auto">
         <div className="text-center mb-10 md:mb-16">
           <h2 className="text-4xl md:text-6xl font-serif text-gray-800 mb-4 md:mb-6">Contacta con nosotros</h2>
           <p className="text-lg md:text-xl text-gray-600">Estamos aquí para escucharte, entenderte y atenderte</p>

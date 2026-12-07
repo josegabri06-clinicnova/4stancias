@@ -24,6 +24,7 @@ export default function FlexLivingConcept() {
               <img 
                 src="https://static.readdy.ai/image/0b264fabe3cbe6b589542eff2ec9fe25/8a5892b78b7ab12b374ed7765aad7e12.jpeg"
                 alt="Flex Living Interior"
+                data-parallax
                 className="w-full h-full object-cover object-top"
               />
               <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4 md:p-6">
