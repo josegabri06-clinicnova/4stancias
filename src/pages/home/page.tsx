@@ -1,4 +1,7 @@
 import Hero from './components/Hero';
+import LoftStory from './components/LoftStory';
+import { useRef } from 'react';
+import { useScrollReveal } from '../../hooks/useScrollReveal';
 import FlexLivingIntro from './components/FlexLivingIntro';
 import FlexLivingConcept from './components/FlexLivingConcept';
 import Advantages from './components/Advantages';
@@ -18,6 +21,9 @@ import {
 } from '../../utils/seo';
 
 export default function HomePage() {
+  const pageRef = useRef<HTMLDivElement>(null);
+  useScrollReveal(pageRef);
+
   const faqSchema = generateFAQSchema([
     {
       question: '¿Qué es Flex Living?',
@@ -64,8 +70,9 @@ export default function HomePage() {
   });
 
   return (
-    <>
+    <div ref={pageRef}>
       <Hero />
+      <LoftStory />
       <FlexLivingIntro />
       <FlexLivingConcept />
       <Advantages />
@@ -138,6 +145,6 @@ export default function HomePage() {
       </section>
 
       <Footer />
-    </>
+    </div>
   );
 }
