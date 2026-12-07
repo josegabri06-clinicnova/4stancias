@@ -5,6 +5,7 @@ const Home = lazy(() => import('../pages/home/page'));
 const CasaNorias22 = lazy(() => import('../pages/casa-norias-22/page'));
 const Moreras = lazy(() => import('../pages/moreras/page'));
 const CasaBoutiqueCasino = lazy(() => import('../pages/casa-boutique-casino/page'));
+const Recorrido3D = lazy(() => import('../pages/recorrido-3d/page'));
 const AdminLogin = lazy(() => import('../pages/admin/login/page'));
 const AdminDashboard = lazy(() => import('../pages/admin/dashboard/page'));
 const AdminInquilinos = lazy(() => import('../pages/admin/inquilinos/page'));
@@ -34,6 +35,14 @@ const routes: RouteObject[] = [
   {
     path: '/casa-boutique-casino',
     element: <CasaBoutiqueCasino />,
+  },
+  {
+    path: '/recorrido-3d',
+    element: <Recorrido3D />,
+  },
+  {
+    path: '/recorrido-3d/:casa',
+    element: <Recorrido3D />,
   },
   {
     path: '/preguntas-frecuentes',
