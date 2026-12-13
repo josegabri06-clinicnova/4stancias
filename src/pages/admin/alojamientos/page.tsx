@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { supabase, Alojamiento } from '../../../utils/supabase';
 import AdminLayout from '../components/AdminLayout';
+import ContratoConfigModal from './ContratoConfigModal';
 
 export default function AdminAlojamientos() {
   const [alojamientos, setAlojamientos] = useState<Alojamiento[]>([]);
@@ -8,6 +9,7 @@ export default function AdminAlojamientos() {
   const [showModal, setShowModal] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const [contratoDe, setContratoDe] = useState<Alojamiento | null>(null);
   const [formData, setFormData] = useState({
     nombre: '',
     direccion: '',
@@ -176,6 +178,13 @@ export default function AdminAlojamientos() {
                 </div>
                 <h3 className="text-base font-bold text-[#2C2C2C] mb-1.5">{alojamiento.nombre}</h3>
                 <p className="text-sm text-gray-500">{alojamiento.direccion}</p>
+                <button
+                  onClick={() => setContratoDe(alojamiento)}
+                  className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[#D4735E] hover:text-[#C26550] cursor-pointer"
+                >
+                  <i className="ri-file-text-line"></i>
+                  Datos del contrato
+                </button>
               </div>
             ))}
           </div>
@@ -241,6 +250,7 @@ export default function AdminAlojamientos() {
             </div>
           </div>
         )}
+        {contratoDe && <ContratoConfigModal alojamiento={contratoDe} onClose={() => setContratoDe(null)} />}
       </div>
     </AdminLayout>
   );
