@@ -51,7 +51,6 @@ export default function GenerarContratoModal({ inquilino, onClose, onEditar }: P
   const modalidad = (inquilino.modalidad_contrato ?? 'individual') as keyof typeof MODALIDADES;
 
   const descargar = async () => {
-    if (!cfg) return;
     setGenerando(true);
     try {
       const blob = await generarContratoDocx(inq, cfg, fechaFirma);
@@ -96,12 +95,6 @@ export default function GenerarContratoModal({ inquilino, onClose, onEditar }: P
           <div className="py-10 text-center text-gray-400">
             <i className="ri-loader-4-line animate-spin text-2xl"></i>
           </div>
-        ) : errorCarga ? (
-          <div className="bg-red-50 border border-red-200 rounded-lg p-4 text-sm text-red-700">
-            <p className="font-medium mb-1">No se pueden leer los datos del contrato</p>
-            <p>Hay que ejecutar antes la migración <code>supabase/migrations/20261213_contratos.sql</code> en Supabase.</p>
-            <p className="text-xs mt-2 text-red-500">{errorCarga}</p>
-          </div>
         ) : (
           <>
             <div className="grid grid-cols-2 gap-3 mb-5 text-sm">
@@ -121,18 +114,23 @@ export default function GenerarContratoModal({ inquilino, onClose, onEditar }: P
               </div>
             </div>
 
+            {errorCarga && (
+              <p className="text-xs text-red-500 mb-3">
+                No se pudieron leer los datos del alojamiento ({errorCarga}). ¿Falta ejecutar la migración de contratos?
+              </p>
+            )}
             {faltan.length > 0 ? (
-              <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-5">
-                <p className="text-sm font-medium text-amber-800 mb-2 flex items-center gap-2">
-                  <i className="ri-error-warning-line"></i>
-                  Faltan {faltan.length} {faltan.length === 1 ? 'dato' : 'datos'} para el contrato
-                </p>
-                <ul className="text-sm text-amber-700 space-y-1 list-disc pl-5 max-h-48 overflow-y-auto">
+              <details className="bg-amber-50 border border-amber-200 rounded-lg px-4 py-3 mb-5 text-sm text-amber-800">
+                <summary className="cursor-pointer flex items-center gap-2">
+                  <i className="ri-edit-line"></i>
+                  {faltan.length} {faltan.length === 1 ? 'dato saldrá' : 'datos saldrán'} en blanco (__________) para rellenar a mano
+                </summary>
+                <ul className="mt-2 text-amber-700 space-y-1 list-disc pl-5 max-h-40 overflow-y-auto">
                   {faltan.map((f) => (
                     <li key={f}>{f}</li>
                   ))}
                 </ul>
-              </div>
+              </details>
             ) : (
               <div className="bg-green-50 border border-green-200 rounded-lg px-4 py-3 mb-5 text-sm text-green-700 flex items-center gap-2">
                 <i className="ri-checkbox-circle-line text-lg"></i>
@@ -141,16 +139,11 @@ export default function GenerarContratoModal({ inquilino, onClose, onEditar }: P
             )}
 
             <div className="flex gap-3">
-              {faltan.length > 0 ? (
-                <>
-                  <button onClick={onClose} className="flex-1 px-4 py-2.5 border border-gray-200 rounded-lg hover:bg-gray-50 text-sm font-medium cursor-pointer">
-                    Cerrar
-                  </button>
-                  <button onClick={onEditar} className="flex-1 px-4 py-2.5 bg-[#D4735E] hover:bg-[#C26550] text-white rounded-lg text-sm font-medium cursor-pointer">
-                    Completar datos del inquilino
-                  </button>
-                </>
-              ) : (
+              {faltan.length > 0 && (
+                <button onClick={onEditar} className="px-4 py-2.5 border border-gray-200 rounded-lg hover:bg-gray-50 text-sm font-medium cursor-pointer whitespace-nowrap">
+                  Completar datos
+                </button>
+              )}
                 <button
                   onClick={descargar}
                   disabled={generando}
@@ -159,7 +152,6 @@ export default function GenerarContratoModal({ inquilino, onClose, onEditar }: P
                   <i className={generando ? 'ri-loader-4-line animate-spin' : 'ri-download-2-line'}></i>
                   {generando ? 'Generando...' : 'Descargar contrato (.docx)'}
                 </button>
-              )}
             </div>
           </>
         )}
