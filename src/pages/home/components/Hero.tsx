@@ -1,8 +1,6 @@
-import { useState, useEffect, useRef, Suspense, lazy } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { gsap, useScrollProgress, usePrefersReducedMotion, hasWebGL } from '@/components/three/scroll';
-
-const HeroCanvas = lazy(() => import('./three/HeroScene'));
+import { gsap, usePrefersReducedMotion } from '@/components/three/scroll';
 
 export default function Hero() {
   const [scrolled, setScrolled] = useState(false);
@@ -11,20 +9,19 @@ export default function Hero() {
   const bgRef = useRef<HTMLDivElement>(null);
   const copyRef = useRef<HTMLDivElement>(null);
   const reduced = usePrefersReducedMotion();
-  const [webgl, setWebgl] = useState(false);
-  useEffect(() => setWebgl(hasWebGL()), []);
-
-  // progreso 0→1 mientras el hero sale de pantalla: los objetos 3D salen volando
-  const heroProgress = useScrollProgress(headerRef, 'top top', 'bottom top');
 
   useEffect(() => {
     if (reduced || !headerRef.current) return;
     const ctx = gsap.context(() => {
       // entrada del titular
-      gsap.from('[data-hero-in]', {
-        y: 50, opacity: 0, filter: 'blur(8px)', duration: 1.3, ease: 'power3.out', stagger: 0.15, delay: 0.2,
-        clearProps: 'filter',
-      });
+      gsap.fromTo(
+        '[data-hero-in]',
+        { y: 50, opacity: 0, filter: 'blur(8px)' },
+        {
+          y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.3, ease: 'power3.out', stagger: 0.15, delay: 0.2,
+          clearProps: 'transform,opacity,filter',
+        },
+      );
       // parallax del fondo + el texto se desvanece al bajar
       gsap.to(bgRef.current, {
         yPercent: 25, scale: 1.12, ease: 'none',
@@ -203,14 +200,6 @@ export default function Hero() {
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/70"></div>
       </div>
 
-      {/* Objetos 3D modelados en Blender: flotan y salen volando al hacer scroll */}
-      {webgl && !reduced && (
-        <div className="absolute inset-0 z-[5] pointer-events-none" aria-hidden="true">
-          <Suspense fallback={null}>
-            <HeroCanvas progress={heroProgress} />
-          </Suspense>
-        </div>
-      )}
 
       <div ref={copyRef} className="relative z-10 text-center px-4 md:px-6 max-w-5xl w-full">
         <h2 data-hero-in className="text-4xl md:text-7xl font-serif text-white mb-4 md:mb-6 drop-shadow-2xl">

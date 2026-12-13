@@ -1,5 +1,3 @@
-import SectionModel from '@/components/three/SectionModel';
-
 export default function Advantages() {
   const advantages = [
     {
@@ -26,8 +24,6 @@ export default function Advantages() {
 
   return (
     <section className="relative overflow-hidden py-16 md:py-32 px-4 md:px-6 bg-white">
-      {/* Logo 4 en 3D (Blender) */}
-      <SectionModel url="/models/logo4.glb" className="absolute top-6 left-0 md:left-12 w-32 h-32 md:w-60 md:h-60 z-0" scale={1.1} turns={0.5} tilt={[0.15, -Math.PI / 2, 0.1]} />
       <div className="relative z-10 max-w-7xl mx-auto">
         <div className="text-center mb-10 md:mb-16">
           <h2 className="text-3xl md:text-5xl font-serif text-gray-800 mb-4">Qué ventajas tiene</h2>
