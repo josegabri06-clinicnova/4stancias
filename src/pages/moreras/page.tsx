@@ -483,87 +483,113 @@ export default function MorerasPage() {
           </div>
         </section>
 
-        {/* SEO-rich content section - Texto descriptivo sobre los lofts y la zona de Espinardo */}
+        {/* Resumen visual: lofts de media estancia en Espinardo */}
         <section className="py-24 px-6 bg-[#FAFAF8]" aria-label="Información sobre los lofts de media estancia en Espinardo">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl font-serif text-gray-800 mb-4">Lofts de media estancia en Murcia: el futuro del alojamiento flexible</h2>
-              <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                Descubre por qué los profesionales, estudiantes y nómadas digitales eligen los lofts de Moreras como su base en Murcia
+            <div className="text-center mb-14">
+              <p className="text-sm font-semibold tracking-[0.3em] text-[#D4735E] uppercase mb-3">Moreras de un vistazo</p>
+              <h2 className="text-4xl md:text-5xl font-serif text-gray-800 mb-4">Lofts de media estancia en Murcia</h2>
+              <p className="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto">
+                Tres lofts independientes en Espinardo, listos para entrar a vivir. Solo traes tu maleta.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
-              <div className="space-y-4 text-gray-700 leading-relaxed">
-                <p>
-                  El concepto de <strong>loft de media estancia</strong> ha revolucionado la forma en que vivimos las ciudades. A diferencia de los apartamentos tradicionales, diseñados para familias permanentes, los lofts están pensados para perfiles dinámicos que necesitan un espacio funcional, moderno y sin complicaciones durante períodos de transición. Ya sea para un proyecto de trabajo de tres meses, un semestre de estudios, una rotación profesional o simplemente una temporada de descubrimiento en una nueva ciudad, los lofts de Moreras ofrecen la solución perfecta.
-                </p>
-                <p>
-                  <strong>Moreras 8, 12 y 13</strong> son tres lofts independientes ubicados en la zona de Espinardo, uno de los entornos más demandados de Murcia para quienes buscan proximidad a la universidad y a la naturaleza. Con superficies de 40-42 metros cuadrados, cada loft está diseñado para maximizar la funcionalidad en un espacio compacto: cocina abierta, salón-comedor, dormitorio integrado y baño completo, todo en una distribución inteligente que aprovecha cada centímetro.
-                </p>
-                <p>
-                  La <strong>zona de Espinardo</strong> es mucho más que un barrio universitario. Es una pedanía con identidad propia, rodeada de huerta murciana, donde el aire es más puro, el ritmo de vida más tranquilo y el entorno más natural que en el centro de la ciudad. A cinco minutos en tranvía del centro, Espinardo permite disfrutar de lo mejor de ambos mundos: la serenidad de la huerta y la energía de la ciudad. Los lofts de Moreras están estratégicamente situados para aprovechar esta dualidad.
-                </p>
+            {/* Datos clave */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
+              {[
+                { icon: 'ri-home-4-line', value: '3 lofts', label: 'Moreras 8, 12 y 13' },
+                { icon: 'ri-ruler-2-line', value: '40-42 m²', label: 'Cada loft' },
+                { icon: 'ri-calendar-check-line', value: '1 a 11 meses', label: 'Contrato flexible' },
+                { icon: 'ri-train-line', value: '5 min', label: 'Al centro en tranvía' },
+              ].map((s) => (
+                <div key={s.value} className="bg-white rounded-2xl p-6 text-center shadow-sm border border-gray-100 hover:-translate-y-1 hover:shadow-md transition-all duration-300">
+                  <div className="w-12 h-12 mx-auto mb-3 rounded-full bg-[#D4735E]/10 flex items-center justify-center">
+                    <i className={`${s.icon} text-2xl text-[#D4735E]`}></i>
+                  </div>
+                  <p className="text-2xl md:text-3xl font-serif text-gray-800">{s.value}</p>
+                  <p className="text-sm text-gray-500 mt-1">{s.label}</p>
+                </div>
+              ))}
+            </div>
+
+            {/* Qué incluye + La zona */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+              <div className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100">
+                <div className="flex items-center gap-3 mb-6">
+                  <span className="w-10 h-10 rounded-full bg-[#D4735E] text-white flex items-center justify-center"><i className="ri-checkbox-circle-line text-xl"></i></span>
+                  <h3 className="text-2xl font-bold text-gray-800">Todo incluido</h3>
+                </div>
+                <div className="flex flex-wrap gap-2 mb-5">
+                  {[
+                    { icon: 'ri-wifi-line', t: 'Wifi alta velocidad' },
+                    { icon: 'ri-fridge-line', t: 'Nevera' },
+                    { icon: 'ri-t-shirt-air-line', t: 'Lavadora' },
+                    { icon: 'ri-fire-line', t: 'Vitrocerámica' },
+                    { icon: 'ri-timer-flash-line', t: 'Microondas' },
+                    { icon: 'ri-temp-hot-line', t: 'Calefacción' },
+                    { icon: 'ri-hotel-bed-line', t: 'Ropa de cama' },
+                    { icon: 'ri-drop-line', t: 'Toallas' },
+                    { icon: 'ri-restaurant-line', t: 'Menaje de cocina' },
+                    { icon: 'ri-sofa-line', t: 'Muebles de diseño' },
+                  ].map((c) => (
+                    <span key={c.t} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#F5E6D3]/60 text-gray-700 text-sm">
+                      <i className={`${c.icon} text-[#D4735E]`}></i>{c.t}
+                    </span>
+                  ))}
+                </div>
+                <p className="text-gray-600 text-sm">Cocina abierta, salón-comedor, dormitorio integrado y baño completo. Nada que comprar ni montar.</p>
               </div>
-              <div className="space-y-4 text-gray-700 leading-relaxed">
-                <p>
-                  El <strong>alquiler de media estancia</strong> (de 1 a 11 meses) es la modalidad de alojamiento que más ha crecido en España en los últimos años. Profesionales en prácticas, nómadas digitales, investigadores en estancias breves, profesores de intercambio, deportistas de alto rendimiento y emprendedores en aceleradoras son solo algunos de los perfiles que demandan esta flexibilidad. En Murcia, donde el coste de vida es significativamente menor que en otras grandes ciudades españolas, el alquiler flexible se convierte en una opción aún más atractiva.
-                </p>
-                <p>
-                  Los lofts de Moreras están <strong>completamente equipados y listos para entrar a vivir</strong>. Cada loft incluye muebles de diseño moderno, electrodomésticos de calidad (nevera, lavadora, microondas, vitrocerámica), wifi de alta velocidad, ropa de cama, toallas, utensilios de cocina completos y calefacción. No hay que comprar nada, no hay que montar nada, no hay que esperar a que llegue el técnico de internet. Solo traes tu maleta y tu vida en Murcia comienza.
-                </p>
-                <p>
-                  Además, somos <strong>pet friendly</strong>. Sabemos que para muchos inquilinos, la mascota es parte indispensable de la familia, y por eso la mayoría de nuestros lofts admiten perros y gatos previa comunicación. Murcia es una ciudad ideal para mascotas: parques, paseos por la huerta, clima templado durante la mayor parte del año y una cultura de respeto hacia los animales que se nota en cada esquina.
-                </p>
+
+              <div className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100">
+                <div className="flex items-center gap-3 mb-6">
+                  <span className="w-10 h-10 rounded-full bg-[#7F9C76] text-white flex items-center justify-center"><i className="ri-map-pin-2-line text-xl"></i></span>
+                  <h3 className="text-2xl font-bold text-gray-800">La zona: Espinardo</h3>
+                </div>
+                <ul className="space-y-4">
+                  {[
+                    { icon: 'ri-graduation-cap-line', t: 'Junto a la universidad', d: 'Ideal para estudiantes e investigadores.' },
+                    { icon: 'ri-plant-line', t: 'Rodeado de huerta murciana', d: 'Más tranquilo y natural que el centro.' },
+                    { icon: 'ri-train-line', t: 'Centro a 5 minutos en tranvía', d: 'Lo mejor de la huerta y de la ciudad.' },
+                    { icon: 'ri-heart-3-line', t: 'Pet friendly', d: 'Perros y gatos, avisando antes.' },
+                  ].map((z) => (
+                    <li key={z.t} className="flex gap-4">
+                      <span className="shrink-0 w-9 h-9 rounded-xl bg-[#7F9C76]/15 flex items-center justify-center"><i className={`${z.icon} text-lg text-[#5E7A56]`}></i></span>
+                      <div>
+                        <p className="font-semibold text-gray-800">{z.t}</p>
+                        <p className="text-sm text-gray-500">{z.d}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
 
-            <div className="bg-white rounded-3xl p-10 shadow-sm border border-gray-100">
-              <h3 className="text-2xl font-bold text-gray-800 mb-6 text-center">¿Es un loft de Moreras lo que necesitas? Descúbrelo</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <div className="bg-[#FAFAF8] rounded-xl p-6">
-                  <h4 className="font-bold text-gray-800 mb-2">Nómadas digitales y teletrabajadores</h4>
-                  <p className="text-gray-600 text-sm leading-relaxed">
-                    Si trabajas de forma remota y buscas un cambio de escenario, Murcia es un destino emergente para nómadas digitales. El clima excepcional, el coste de vida asequible, la comunidad internacional creciente y la conectividad wifi de alta velocidad en los lofts hacen de Moreras un base perfecta para combinar trabajo y vida. El café con vistas a la huerta puede ser tu nueva oficina.
-                  </p>
+            {/* Para quién */}
+            <h3 className="text-2xl md:text-3xl font-serif text-gray-800 mb-8 text-center">¿Para quién es un loft de Moreras?</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {[
+                { icon: 'ri-macbook-line', t: 'Nómadas digitales', d: 'Wifi rápido, buen clima y coste de vida asequible.' },
+                { icon: 'ri-briefcase-4-line', t: 'Proyectos temporales', d: 'Médicos en rotación, ingenieros, consultores, profesores.' },
+                { icon: 'ri-book-open-line', t: 'Máster y doctorado', d: 'Tu alojamiento resuelto desde el primer día.' },
+                { icon: 'ri-run-line', t: 'Deportistas', d: 'Más espacio y privacidad que un hotel en concentraciones.' },
+                { icon: 'ri-rocket-2-line', t: 'Emprendedores', d: 'Una base estable mientras estás en la aceleradora.' },
+                { icon: 'ri-tools-line', t: 'Familias en reforma', d: 'Sin permanencias: amplía o acorta la estancia.' },
+              ].map((p) => (
+                <div key={p.t} className="group bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:border-[#D4735E]/40 hover:shadow-md transition-all duration-300 flex gap-4">
+                  <span className="shrink-0 w-12 h-12 rounded-xl bg-[#D4735E]/10 group-hover:bg-[#D4735E] flex items-center justify-center transition-colors duration-300">
+                    <i className={`${p.icon} text-2xl text-[#D4735E] group-hover:text-white transition-colors duration-300`}></i>
+                  </span>
+                  <div>
+                    <h4 className="font-bold text-gray-800 mb-1">{p.t}</h4>
+                    <p className="text-gray-600 text-sm leading-relaxed">{p.d}</p>
+                  </div>
                 </div>
-                <div className="bg-[#FAFAF8] rounded-xl p-6">
-                  <h4 className="font-bold text-gray-800 mb-2">Profesionales en proyectos temporales</h4>
-                  <p className="text-gray-600 text-sm leading-relaxed">
-                    Médicos en rotación, ingenieros en obras, consultores en asignaciones breves, profesores en intercambios... todos necesitan un alojamiento que se adapte a la duración real de su proyecto, sin permanencias forzosas ni fianzas confiscatorias. Los lofts de Moreras ofrecen exactamente eso: flexibilidad real, contratos transparentes y precios competitivos.
-                  </p>
-                </div>
-                <div className="bg-[#FAFAF8] rounded-xl p-6">
-                  <h4 className="font-bold text-gray-800 mb-2">Estudiantes de postgrado y doctorado</h4>
-                  <p className="text-gray-600 text-sm leading-relaxed">
-                    Si vienes a Murcia para un máster, un doctorado o una estancia de investigación, no necesitas un piso de tres habitaciones ni un contrato de cinco años. Necesitas un espacio cómodo, bien ubicado, bien equipado y sin complicaciones. Moreras ofrece exactamente eso, con la tranquilidad de saber que tu alojamiento está resuelto desde el primer día.
-                  </p>
-                </div>
-                <div className="bg-[#FAFAF8] rounded-xl p-6">
-                  <h4 className="font-bold text-gray-800 mb-2">Deportistas y equipos en concentración</h4>
-                  <p className="text-gray-600 text-sm leading-relaxed">
-                    Murcia es un polo deportivo de primer nivel, especialmente en tenis, golf, natación y triatlón. La UCAM y la ciudad acogen anualmente numerosos campus, concentraciones y competiciones internacionales. Los lofts de Moreras son una alternativa superior a los hoteles para estancias de semanas o meses, ofreciendo espacio, privacidad y la comodidad de un hogar.
-                  </p>
-                </div>
-                <div className="bg-[#FAFAF8] rounded-xl p-6">
-                  <h4 className="font-bold text-gray-800 mb-2">Emprendedores y startups en aceleradoras</h4>
-                  <p className="text-gray-600 text-sm leading-relaxed">
-                    El ecosistema emprendedor de Murcia está en crecimiento, con aceleradoras, incubadoras y espacios de coworking que atraen talento de toda España. Si vienes a participar en un programa de aceleración o a desarrollar tu proyecto en Murcia, un loft de Moreras te da la base estable que necesitas para enfocarte en tu negocio sin preocuparte por el alojamiento.
-                  </p>
-                </div>
-                <div className="bg-[#FAFAF8] rounded-xl p-6">
-                  <h4 className="font-bold text-gray-800 mb-2">Familias en transición o reformas</h4>
-                  <p className="text-gray-600 text-sm leading-relaxed">
-                    Si estás reformando tu vivienda habitual, esperando la entrega de una nueva casa o en cualquier proceso de transición residencial, un loft de media estancia puede ser la solución perfecta. Sin contratos de larga duración, sin necesidad de comprar muebles, con todos los servicios incluidos y la flexibilidad de ampliar o acortar la estancia según tus necesidades.
-                  </p>
-                </div>
-              </div>
+              ))}
             </div>
 
-            <div className="mt-16 text-center">
-              <p className="text-lg text-gray-600 leading-relaxed max-w-4xl mx-auto">
-                Los lofts de Moreras representan la <strong>evolución natural del alojamiento urbano</strong>: espacios bien diseñados, contratos flexibles, servicios incluidos y una ubicación estratégica que conecta la tranquilidad de la huerta murciana con la energía del centro de la ciudad. Si tu vida es flexible, tu alojamiento también debería serlo. En 4 STANCIAS, lo hacemos posible.
-              </p>
+            <div className="mt-16 rounded-3xl bg-gradient-to-r from-[#D4735E] to-[#C26550] text-white p-8 md:p-10 text-center shadow-lg">
+              <p className="text-2xl md:text-3xl font-serif">Si tu vida es flexible, tu alojamiento también debería serlo.</p>
+              <p className="mt-2 text-white/85">En 4 STANCIAS lo hacemos posible.</p>
             </div>
           </div>
         </section>

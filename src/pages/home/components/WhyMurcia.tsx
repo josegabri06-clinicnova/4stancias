@@ -1,5 +1,3 @@
-import SectionModel from '@/components/three/SectionModel';
-
 export default function WhyMurcia() {
   const features = [
     {
@@ -31,8 +29,6 @@ export default function WhyMurcia() {
 
   return (
     <section className="relative overflow-hidden py-16 md:py-32 px-4 md:px-6 bg-white">
-      {/* Sol 3D de Murcia (Blender) */}
-      <SectionModel url="/models/sun.glb" className="absolute -top-6 right-0 md:right-10 w-40 h-40 md:w-72 md:h-72 z-0" scale={1.1} turns={0.75} spinAxis="z" />
       <div className="relative z-10 max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12 md:mb-16">
