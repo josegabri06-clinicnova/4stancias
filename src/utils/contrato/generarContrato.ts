@@ -70,12 +70,17 @@ const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', '
   'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
 /** "2027-02-01" -> "1 de febrero de 2027" (sin desfases de zona horaria). */
-export function fechaLarga(iso: string): string {
+export function fechaLarga(iso: string | null | undefined): string {
+  if (!iso) return HUECO;
   const [y, m, d] = iso.split('-').map(Number);
   return `${d} de ${MESES[m - 1]} de ${y}`;
 }
 
-const t = (s: string | null | undefined) => (s ?? '').trim();
+/** Hueco para rellenar a mano cuando falta un dato. */
+const HUECO = '__________';
+const has = (s: string | null | undefined) => (s ?? '').trim() !== '';
+/** Texto del dato, o un hueco en blanco si falta (el contrato se genera igualmente). */
+const t = (s: string | null | undefined) => (has(s) ? (s as string).trim() : HUECO);
 
 /** Línea de un bloque: cada una se convierte en un párrafo del .docx (b = negrita). */
 export interface Linea { t: string; b: boolean }
@@ -85,39 +90,39 @@ const aLineas = (s: string): Linea[] =>
 
 // --------------------------------------------------------------------------- validación
 
-/** Devuelve la lista de datos que faltan para poder generar el contrato. */
+/** Datos que faltan: el contrato se genera igualmente, con huecos (__________) para rellenar a mano. */
 export function datosQueFaltan(inq: InquilinoContrato, cfg: ContratoConfig | null): string[] {
   const f: string[] = [];
   const d = inq.datos_contrato ?? {};
   const modalidad = inq.modalidad_contrato ?? 'individual';
 
-  if (!t(inq.nombre)) f.push(modalidad === 'empresa' ? 'Nombre del trabajador' : 'Nombre del inquilino');
-  if (!t(inq.dni)) f.push('DNI/NIE');
-  if (!t(inq.domicilio_habitual)) f.push('Domicilio habitual');
-  if (!t(inq.email_inquilino)) f.push('Email del inquilino');
-  if (!t(inq.contacto)) f.push('Teléfono');
+  if (!has(inq.nombre)) f.push(modalidad === 'empresa' ? 'Nombre del trabajador' : 'Nombre del inquilino');
+  if (!has(inq.dni)) f.push('DNI/NIE');
+  if (!has(inq.domicilio_habitual)) f.push('Domicilio habitual');
+  if (!has(inq.email_inquilino)) f.push('Email del inquilino');
+  if (!has(inq.contacto)) f.push('Teléfono');
   if (!inq.fecha_entrada) f.push('Fecha de entrada');
   if (!inq.fecha_salida) f.push('Fecha de salida (el contrato de temporada necesita fecha de fin)');
   if (!(inq.renta_mensual > 0)) f.push('Renta mensual');
   if (!(inq.fianza > 0)) f.push('Fianza');
 
   if (modalidad === 'empresa') {
-    if (!t(d.razon_social)) f.push('Razón social de la empresa');
-    if (!t(d.cif_empresa)) f.push('CIF de la empresa');
-    if (!t(d.domicilio_empresa)) f.push('Domicilio social de la empresa');
-    if (!t(d.rep_nombre)) f.push('Nombre del representante de la empresa');
-    if (!t(d.rep_dni)) f.push('DNI del representante de la empresa');
-    if (!t(d.centro_habitual)) f.push('Centro de trabajo habitual del trabajador');
-    if (!t(d.proyecto_murcia)) f.push('Proyecto / obra en Murcia');
+    if (!has(d.razon_social)) f.push('Razón social de la empresa');
+    if (!has(d.cif_empresa)) f.push('CIF de la empresa');
+    if (!has(d.domicilio_empresa)) f.push('Domicilio social de la empresa');
+    if (!has(d.rep_nombre)) f.push('Nombre del representante de la empresa');
+    if (!has(d.rep_dni)) f.push('DNI del representante de la empresa');
+    if (!has(d.centro_habitual)) f.push('Centro de trabajo habitual del trabajador');
+    if (!has(d.proyecto_murcia)) f.push('Proyecto / obra en Murcia');
   } else {
-    if (!t(d.motivo_estancia)) f.push('Motivo de la estancia (Estudios / Trabajo)');
-    if (!t(d.centro_o_empresa)) f.push('Centro de estudios o empresa');
-    if (t(d.nombre_2) && (!t(d.dni_2) || !t(d.domicilio_2))) f.push('DNI y domicilio del 2.º inquilino');
+    if (!has(d.motivo_estancia)) f.push('Motivo de la estancia (Estudios / Trabajo)');
+    if (!has(d.centro_o_empresa)) f.push('Centro de estudios o empresa');
+    if (has(d.nombre_2) && (!has(d.dni_2) || !has(d.domicilio_2))) f.push('DNI y domicilio del 2.º inquilino');
   }
   if (modalidad === 'avalista') {
-    if (!t(d.avalista_nombre)) f.push('Nombre del avalista');
-    if (!t(d.avalista_dni)) f.push('DNI del avalista');
-    if (!t(d.avalista_domicilio)) f.push('Domicilio del avalista');
+    if (!has(d.avalista_nombre)) f.push('Nombre del avalista');
+    if (!has(d.avalista_dni)) f.push('DNI del avalista');
+    if (!has(d.avalista_domicilio)) f.push('Domicilio del avalista');
   }
 
   const aloj = inq.alojamientos?.nombre ?? 'el alojamiento';
@@ -134,7 +139,7 @@ export function datosQueFaltan(inq: InquilinoContrato, cfg: ContratoConfig | nul
       ['telefono_arrendador', 'Teléfono del arrendador'],
       ['inventario', 'Inventario (Anexo I)'],
     ];
-    req.forEach(([k, label]) => { if (!t(cfg[k] as string)) f.push(`${label} de ${aloj}`); });
+    req.forEach(([k, label]) => { if (!has(cfg[k] as string)) f.push(`${label} de ${aloj}`); });
   }
   return f;
 }
@@ -156,7 +161,7 @@ function bloqueArrendatario({ inq, d, modalidad }: Ctx): string {
     return `D./Dña. ${t(d.rep_nombre)}, mayor de edad, con DNI/NIE ${t(d.rep_dni)}, en nombre y representación de ${t(d.razon_social)}, con CIF ${t(d.cif_empresa)} y domicilio social en ${t(d.domicilio_empresa)}, en adelante denominado el ARRENDATARIO.`;
   }
   let txt = `D./Dña. ${t(inq.nombre)}, mayor de edad, con domicilio habitual en ${t(inq.domicilio_habitual)} y DNI/NIE ${t(inq.dni)}`;
-  if (t(d.nombre_2)) {
+  if (has(d.nombre_2)) {
     txt += `, y D./Dña. ${t(d.nombre_2)}, mayor de edad, con domicilio habitual en ${t(d.domicilio_2)} y DNI/NIE ${t(d.dni_2)}, ambos de forma solidaria`;
   }
   txt += ', en adelante denominado el ARRENDATARIO.';
@@ -227,7 +232,7 @@ function firmaNombreArrendatario({ inq, d, modalidad }: Ctx): string {
 function firmaExtraContrato({ inq, d, modalidad }: Ctx): string {
   if (modalidad === 'empresa') return `Ocupante autorizado: D./Dña. ${t(inq.nombre)}`;
   if (modalidad === 'avalista') return `EL AVALISTA: D./Dña. ${t(d.avalista_nombre)}`;
-  if (t(d.nombre_2)) return `El ARRENDATARIO (2.º): D./Dña. ${t(d.nombre_2)}`;
+  if (has(d.nombre_2)) return `El ARRENDATARIO (2.º): D./Dña. ${t(d.nombre_2)}`;
   return '';
 }
 
@@ -254,7 +259,7 @@ function cuerpoAnexoII({ inq, d, modalidad, fi, ff, motivo }: Ctx): string {
   const lineas = [
     `D./Dña. ${t(inq.nombre)}, con DNI/NIE ${t(inq.dni)}, en su condición de ARRENDATARIO, declara que su estancia en Murcia durante el periodo comprendido entre el ${fi} y el ${ff} obedece a ${motivo} en ${t(d.centro_o_empresa)}, manteniendo su domicilio habitual en ${t(inq.domicilio_habitual)}.`,
   ];
-  if (t(d.nombre_2)) {
+  if (has(d.nombre_2)) {
     lineas.push(`D./Dña. ${t(d.nombre_2)}, con DNI/NIE ${t(d.dni_2)}, realiza la misma declaración, manteniendo su domicilio habitual en ${t(d.domicilio_2)}.`);
   }
   lineas.push(
@@ -282,17 +287,18 @@ function bloqueGarantia(inq: InquilinoContrato): string {
 
 // --------------------------------------------------------------------------- datos completos
 
-export function construirDatos(inq: InquilinoContrato, cfg: ContratoConfig, fechaFirma: string) {
+export function construirDatos(inq: InquilinoContrato, cfgIn: ContratoConfig | null, fechaFirma: string) {
+  const cfg: ContratoConfig = cfgIn ?? ({ alojamiento_id: '', internet_a_cargo_inquilino: false } as ContratoConfig);
   const modalidad: ModalidadContrato = inq.modalidad_contrato ?? 'individual';
   const d = inq.datos_contrato ?? {};
   const ctx: Ctx = {
     inq, cfg, d, modalidad,
     fi: fechaLarga(inq.fecha_entrada),
-    ff: fechaLarga(inq.fecha_salida as string),
-    motivo: (d.motivo_estancia || 'estudios').toLowerCase(),
+    ff: fechaLarga(inq.fecha_salida),
+    motivo: has(d.motivo_estancia) ? (d.motivo_estancia as string).toLowerCase() : HUECO,
   };
   const [y, m, dia] = fechaFirma.split('-').map(Number);
-  const mascota = t(inq.mascota_autorizada);
+  const mascota = has(inq.mascota_autorizada) ? t(inq.mascota_autorizada) : '';
 
   return {
     DIA: String(dia),
@@ -307,16 +313,20 @@ export function construirDatos(inq: InquilinoContrato, cfg: ContratoConfig, fech
     EMAIL_ARRENDADOR: t(cfg.email_arrendador),
     TELEFONO_ARRENDADOR: t(cfg.telefono_arrendador),
     CLAUSULA_INTERNET: cfg.internet_a_cargo_inquilino ? ', así como la conexión a internet' : '',
-    INVENTARIO_VIVIENDA: aLineas(t(cfg.inventario).split('\n').map((l) => l.trim()).filter(Boolean).join('\n')),
+    INVENTARIO_VIVIENDA: aLineas(
+      has(cfg.inventario)
+        ? (cfg.inventario as string).split('\n').map((l) => l.trim()).filter(Boolean).join('\n')
+        : [HUECO, HUECO, HUECO, HUECO].join('\n'),
+    ),
 
     EMAIL_ARRENDATARIO: t(inq.email_inquilino),
     TELEFONO_ARRENDATARIO: t(inq.contacto),
     FECHA_INICIO: ctx.fi,
     FECHA_FIN: ctx.ff,
-    RENTA_NUMERO: formatoImporte(Number(inq.renta_mensual)),
-    RENTA_TEXTO: eurosALetras(Number(inq.renta_mensual)),
-    FIANZA_NUMERO: formatoImporte(Number(inq.fianza)),
-    FIANZA_TEXTO: eurosALetras(Number(inq.fianza)),
+    RENTA_NUMERO: Number(inq.renta_mensual) > 0 ? formatoImporte(Number(inq.renta_mensual)) : HUECO,
+    RENTA_TEXTO: Number(inq.renta_mensual) > 0 ? eurosALetras(Number(inq.renta_mensual)) : HUECO,
+    FIANZA_NUMERO: Number(inq.fianza) > 0 ? formatoImporte(Number(inq.fianza)) : HUECO,
+    FIANZA_TEXTO: Number(inq.fianza) > 0 ? eurosALetras(Number(inq.fianza)) : HUECO,
     BLOQUE_GARANTIA_ADICIONAL: aLineas(bloqueGarantia(inq)),
     EXCEPCION_MASCOTA: mascota ? `, salvo ${mascota} expresamente autorizado por el ARRENDADOR` : '',
 
@@ -337,7 +347,7 @@ export function construirDatos(inq: InquilinoContrato, cfg: ContratoConfig, fech
 /** Rellena la plantilla y devuelve el .docx. `plantilla` permite pasarla ya cargada (tests). */
 export async function generarContratoDocx(
   inq: InquilinoContrato,
-  cfg: ContratoConfig,
+  cfg: ContratoConfig | null,
   fechaFirma: string,
   plantilla?: ArrayBuffer,
 ): Promise<Blob> {
