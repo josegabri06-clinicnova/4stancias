@@ -29,6 +29,13 @@ export interface Inquilino {
   estado: 'activo' | 'finalizado' | 'proximamente';
   created_at: string;
   alojamientos?: Alojamiento;
+  // Campos para el contrato (migración 20261213_contratos.sql)
+  email_inquilino?: string | null;
+  domicilio_habitual?: string | null;
+  garantia_adicional?: number | null;
+  mascota_autorizada?: string | null;
+  modalidad_contrato?: 'individual' | 'empresa' | 'avalista' | null;
+  datos_contrato?: Record<string, string> | null;
 }
 
 export interface Pago {

@@ -1,6 +1,14 @@
 import { useEffect, useState, useRef } from 'react';
 import { supabase, Inquilino, Alojamiento } from '../../../utils/supabase';
 import AdminLayout from '../components/AdminLayout';
+import GenerarContratoModal from './GenerarContratoModal';
+import type { DatosContrato, ModalidadContrato } from '../../../utils/contrato/generarContrato';
+
+const inputCls = 'w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:ring-2 focus:ring-[#D4735E]/30 focus:border-[#D4735E] outline-none text-sm';
+const labelCls = 'block text-sm font-medium text-[#2C2C2C] mb-1.5';
+
+/** Columnas añadidas por la migración 20261213_contratos.sql */
+const CAMPOS_CONTRATO = ['email_inquilino', 'domicilio_habitual', 'garantia_adicional', 'mascota_autorizada', 'modalidad_contrato', 'datos_contrato'] as const;
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import {
@@ -277,7 +285,16 @@ export default function AdminInquilinos() {
     fecha_salida: '',
     estado: 'activo' as 'activo' | 'finalizado' | 'proximamente',
     comentarios: '',
+    email_inquilino: '',
+    domicilio_habitual: '',
+    garantia_adicional: '',
+    mascota_autorizada: '',
+    modalidad_contrato: 'individual' as ModalidadContrato,
+    datos_contrato: {} as DatosContrato,
   });
+  const [contratoDe, setContratoDe] = useState<(Inquilino & { alojamientos: Alojamiento }) | null>(null);
+  const setDC = (k: keyof DatosContrato, v: string) =>
+    setFormData((f) => ({ ...f, datos_contrato: { ...f.datos_contrato, [k]: v } }));
 
   useEffect(() => {
     loadData();
@@ -470,18 +487,33 @@ export default function AdminInquilinos() {
         fecha_salida: formData.fecha_salida || null,
         estado: formData.estado,
         comentarios: formData.comentarios || null,
+        email_inquilino: formData.email_inquilino.trim() || null,
+        domicilio_habitual: formData.domicilio_habitual.trim() || null,
+        // vacío = 1 mes de renta; 0 = sin garantía adicional
+        garantia_adicional: formData.garantia_adicional === ''
+          ? parseFloat(formData.renta_mensual) || null
+          : parseFloat(formData.garantia_adicional),
+        mascota_autorizada: formData.mascota_autorizada.trim() || null,
+        modalidad_contrato: formData.modalidad_contrato,
+        datos_contrato: Object.fromEntries(
+          Object.entries(formData.datos_contrato).filter(([, v]) => typeof v === 'string' && v.trim() !== ''),
+        ),
       };
 
-      let result;
-      if (editingId) {
-        result = await supabase
-          .from('inquilinos')
-          .update(dataToSave)
-          .eq('id', editingId);
-      } else {
-        result = await supabase
-          .from('inquilinos')
-          .insert([dataToSave]);
+      const guardar = (datos: Record<string, unknown>) =>
+        editingId
+          ? supabase.from('inquilinos').update(datos).eq('id', editingId)
+          : supabase.from('inquilinos').insert([datos]);
+
+      let result = await guardar(dataToSave);
+      // Si aún no se ha ejecutado la migración de contratos, guardar sin esos campos
+      if (result.error && /email_inquilino|domicilio_habitual|garantia_adicional|mascota_autorizada|modalidad_contrato|datos_contrato/.test(result.error.message || '')) {
+        const sinContrato: Record<string, unknown> = { ...dataToSave };
+        CAMPOS_CONTRATO.forEach((k) => delete sinContrato[k]);
+        result = await guardar(sinContrato);
+        if (!result.error) {
+          alert('Inquilino guardado, pero los datos del contrato no: falta ejecutar la migración supabase/migrations/20261213_contratos.sql en Supabase.');
+        }
       }
 
       if (result.error) {
@@ -511,6 +543,12 @@ export default function AdminInquilinos() {
       fecha_salida: '',
       estado: 'activo',
       comentarios: '',
+      email_inquilino: '',
+      domicilio_habitual: '',
+      garantia_adicional: '',
+      mascota_autorizada: '',
+      modalidad_contrato: 'individual',
+      datos_contrato: {},
     });
     setEditingId(null);
     setOverlapError(null);
@@ -529,6 +567,12 @@ export default function AdminInquilinos() {
       fecha_salida: inquilino.fecha_salida || '',
       estado: inquilino.estado,
       comentarios: (inquilino as any).comentarios || '',
+      email_inquilino: inquilino.email_inquilino || '',
+      domicilio_habitual: inquilino.domicilio_habitual || '',
+      garantia_adicional: inquilino.garantia_adicional != null ? String(inquilino.garantia_adicional) : '',
+      mascota_autorizada: inquilino.mascota_autorizada || '',
+      modalidad_contrato: (inquilino.modalidad_contrato || 'individual') as ModalidadContrato,
+      datos_contrato: (inquilino.datos_contrato || {}) as DatosContrato,
     });
     setShowModal(true);
   };
@@ -865,6 +909,14 @@ export default function AdminInquilinos() {
                         </td>
                         <td className="px-5 py-4 whitespace-nowrap text-sm space-x-2">
                           <button
+                            onClick={() => setContratoDe(inquilino)}
+                            title="Generar contrato"
+                            className="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-[#F5E6D3]/70 text-[#B85E48] hover:bg-[#F5E6D3] whitespace-nowrap cursor-pointer font-medium"
+                          >
+                            <i className="ri-file-text-line"></i>
+                            Contrato
+                          </button>
+                          <button
                             onClick={() => handleEdit(inquilino)}
                             className="text-[#D4735E] hover:text-[#C26550] whitespace-nowrap cursor-pointer font-medium"
                           >
@@ -1106,6 +1158,105 @@ export default function AdminInquilinos() {
                     </select>
                   </div>
 
+                  {/* ---------- Datos para el contrato ---------- */}
+                  <div className="md:col-span-2 pt-2">
+                    <div className="border-t border-gray-100 pt-5">
+                      <h3 className="text-sm font-semibold text-[#2C2C2C] flex items-center gap-2 mb-1">
+                        <i className="ri-file-text-line text-[#D4735E]"></i>
+                        Datos para el contrato
+                      </h3>
+                      <p className="text-xs text-gray-400 mb-4">Necesarios para el botón «Contrato». El teléfono es el campo Contacto.</p>
+
+                      <div className="grid grid-cols-3 gap-2 mb-4">
+                        {([
+                          ['individual', 'Individual / pareja', 'ri-user-line'],
+                          ['empresa', 'Empresa', 'ri-building-line'],
+                          ['avalista', 'Con avalista', 'ri-shield-user-line'],
+                        ] as const).map(([v, l, ic]) => (
+                          <button
+                            key={v}
+                            type="button"
+                            onClick={() => setFormData({ ...formData, modalidad_contrato: v })}
+                            className={`px-3 py-2.5 rounded-lg border text-xs md:text-sm font-medium flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
+                              formData.modalidad_contrato === v
+                                ? 'border-[#D4735E] bg-[#D4735E]/10 text-[#B85E48]'
+                                : 'border-gray-200 text-gray-600 hover:bg-gray-50'
+                            }`}
+                          >
+                            <i className={ic}></i>{l}
+                          </button>
+                        ))}
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                          <label className={labelCls}>{formData.modalidad_contrato === 'empresa' ? 'Email de contacto' : 'Email del inquilino'}</label>
+                          <input type="email" value={formData.email_inquilino} onChange={(e) => setFormData({ ...formData, email_inquilino: e.target.value })} className={inputCls} placeholder="nombre@email.com" />
+                        </div>
+                        <div>
+                          <label className={labelCls}>{formData.modalidad_contrato === 'empresa' ? 'Domicilio habitual del trabajador' : 'Domicilio habitual'}</label>
+                          <input type="text" value={formData.domicilio_habitual} onChange={(e) => setFormData({ ...formData, domicilio_habitual: e.target.value })} className={inputCls} placeholder="Calle, nº, CP, ciudad" />
+                        </div>
+                        <div>
+                          <label className={labelCls}>Garantía adicional (€)</label>
+                          <input type="number" min="0" step="0.01" value={formData.garantia_adicional} onChange={(e) => setFormData({ ...formData, garantia_adicional: e.target.value })} className={inputCls} placeholder="Vacío = 1 mes de renta" />
+                          <p className="text-xs text-gray-400 mt-1">Pon 0 si no hay garantía adicional.</p>
+                        </div>
+                        <div>
+                          <label className={labelCls}>Mascota autorizada</label>
+                          <input type="text" value={formData.mascota_autorizada} onChange={(e) => setFormData({ ...formData, mascota_autorizada: e.target.value })} className={inputCls} placeholder="Ej: un perro caniche" />
+                        </div>
+
+                        {formData.modalidad_contrato !== 'empresa' && (
+                          <>
+                            <div>
+                              <label className={labelCls}>Motivo de la estancia</label>
+                              <select value={formData.datos_contrato.motivo_estancia || ''} onChange={(e) => setDC('motivo_estancia', e.target.value)} className={inputCls}>
+                                <option value="">Seleccionar…</option>
+                                <option value="Estudios">Estudios</option>
+                                <option value="Trabajo">Trabajo</option>
+                              </select>
+                            </div>
+                            <div>
+                              <label className={labelCls}>{formData.datos_contrato.motivo_estancia === 'Trabajo' ? 'Empresa / centro de trabajo' : 'Centro de estudios'}</label>
+                              <input type="text" value={formData.datos_contrato.centro_o_empresa || ''} onChange={(e) => setDC('centro_o_empresa', e.target.value)} className={inputCls} placeholder="Ej: la Universidad de Murcia" />
+                            </div>
+                            <details className="md:col-span-2 bg-[#FAFAF8] rounded-lg px-4 py-3" open={!!formData.datos_contrato.nombre_2}>
+                              <summary className="text-sm font-medium text-[#2C2C2C] cursor-pointer">2.º inquilino (opcional)</summary>
+                              <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3">
+                                <input type="text" value={formData.datos_contrato.nombre_2 || ''} onChange={(e) => setDC('nombre_2', e.target.value)} className={inputCls} placeholder="Nombre completo" />
+                                <input type="text" value={formData.datos_contrato.dni_2 || ''} onChange={(e) => setDC('dni_2', e.target.value)} className={inputCls} placeholder="DNI/NIE" />
+                                <input type="text" value={formData.datos_contrato.domicilio_2 || ''} onChange={(e) => setDC('domicilio_2', e.target.value)} className={inputCls} placeholder="Domicilio habitual" />
+                              </div>
+                            </details>
+                          </>
+                        )}
+
+                        {formData.modalidad_contrato === 'empresa' && (
+                          <div className="md:col-span-2 bg-[#FAFAF8] rounded-lg p-4 grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <p className="md:col-span-2 text-xs text-gray-500">El nombre y DNI de arriba son los del <strong>trabajador</strong> que se aloja. La empresa es la arrendataria.</p>
+                            <input type="text" value={formData.datos_contrato.razon_social || ''} onChange={(e) => setDC('razon_social', e.target.value)} className={inputCls} placeholder="Razón social" />
+                            <input type="text" value={formData.datos_contrato.cif_empresa || ''} onChange={(e) => setDC('cif_empresa', e.target.value)} className={inputCls} placeholder="CIF" />
+                            <input type="text" value={formData.datos_contrato.domicilio_empresa || ''} onChange={(e) => setDC('domicilio_empresa', e.target.value)} className={`${inputCls} md:col-span-2`} placeholder="Domicilio social" />
+                            <input type="text" value={formData.datos_contrato.rep_nombre || ''} onChange={(e) => setDC('rep_nombre', e.target.value)} className={inputCls} placeholder="Nombre del representante" />
+                            <input type="text" value={formData.datos_contrato.rep_dni || ''} onChange={(e) => setDC('rep_dni', e.target.value)} className={inputCls} placeholder="DNI del representante" />
+                            <input type="text" value={formData.datos_contrato.centro_habitual || ''} onChange={(e) => setDC('centro_habitual', e.target.value)} className={inputCls} placeholder="Centro de trabajo habitual del trabajador" />
+                            <input type="text" value={formData.datos_contrato.proyecto_murcia || ''} onChange={(e) => setDC('proyecto_murcia', e.target.value)} className={inputCls} placeholder="Proyecto / obra en Murcia" />
+                          </div>
+                        )}
+
+                        {formData.modalidad_contrato === 'avalista' && (
+                          <div className="md:col-span-2 bg-[#FAFAF8] rounded-lg p-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <p className="md:col-span-3 text-sm font-medium text-[#2C2C2C]">Avalista solidario</p>
+                            <input type="text" value={formData.datos_contrato.avalista_nombre || ''} onChange={(e) => setDC('avalista_nombre', e.target.value)} className={inputCls} placeholder="Nombre completo" />
+                            <input type="text" value={formData.datos_contrato.avalista_dni || ''} onChange={(e) => setDC('avalista_dni', e.target.value)} className={inputCls} placeholder="DNI/NIE" />
+                            <input type="text" value={formData.datos_contrato.avalista_domicilio || ''} onChange={(e) => setDC('avalista_domicilio', e.target.value)} className={inputCls} placeholder="Domicilio" />
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
                   <div className="md:col-span-2">
                     <label className="block text-sm font-medium text-[#2C2C2C] mb-1.5">
                       Comentarios
@@ -1149,6 +1300,18 @@ export default function AdminInquilinos() {
               </form>
             </div>
           </div>
+        )}
+
+        {contratoDe && (
+          <GenerarContratoModal
+            inquilino={contratoDe}
+            onClose={() => setContratoDe(null)}
+            onEditar={() => {
+              const inq = contratoDe;
+              setContratoDe(null);
+              handleEdit(inq);
+            }}
+          />
         )}
 
         {previewDoc && (
