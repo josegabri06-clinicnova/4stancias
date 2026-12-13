@@ -311,7 +311,7 @@ export default function MorerasPage() {
               <p className="text-xl text-gray-700 leading-relaxed max-w-4xl mx-auto">
                 Lofts de media estancia con el concepto <strong className="text-[#D4735E]">FLEX LIVING</strong>. 
                 Perfectos para nómadas digitales, estudiantes y profesionales. 
-                Todo incluido, solo trae tu maleta.
+                Amueblados y con wifi, solo trae tu maleta.
               </p>
             </div>
 
@@ -321,7 +321,7 @@ export default function MorerasPage() {
                 <div className="w-16 h-16 bg-[#D4735E] rounded-full flex items-center justify-center mx-auto mb-4">
                   <i className="ri-home-smile-line text-3xl text-white"></i>
                 </div>
-                <h3 className="text-xl font-bold text-gray-800 mb-3">Todo Incluido</h3>
+                <h3 className="text-xl font-bold text-gray-800 mb-3">Listo para entrar</h3>
                 <p className="text-gray-600">Totalmente equipado y listo para entrar a vivir</p>
               </div>
 
@@ -357,6 +357,10 @@ export default function MorerasPage() {
                 <li className="flex items-start gap-3">
                   <i className="ri-information-line text-[#D4735E] text-xl mt-1"></i>
                   <span>Somos PET FRIENDLY. Si decides traer a tu mascota te pediremos que nos informes con antelación especificando su tipo.</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <i className="ri-information-line text-[#D4735E] text-xl mt-1"></i>
+                  <span>El wifi está incluido en el precio. La luz y el agua no están incluidas y se pagan aparte.</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <i className="ri-information-line text-[#D4735E] text-xl mt-1"></i>
@@ -517,7 +521,7 @@ export default function MorerasPage() {
               <div className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100">
                 <div className="flex items-center gap-3 mb-6">
                   <span className="w-10 h-10 rounded-full bg-[#D4735E] text-white flex items-center justify-center"><i className="ri-checkbox-circle-line text-xl"></i></span>
-                  <h3 className="text-2xl font-bold text-gray-800">Todo incluido</h3>
+                  <h3 className="text-2xl font-bold text-gray-800">Qué incluye</h3>
                 </div>
                 <div className="flex flex-wrap gap-2 mb-5">
                   {[
@@ -537,7 +541,11 @@ export default function MorerasPage() {
                     </span>
                   ))}
                 </div>
-                <p className="text-gray-600 text-sm">Cocina abierta, salón-comedor, dormitorio integrado y baño completo. Nada que comprar ni montar.</p>
+                <p className="text-gray-600 text-sm mb-4">Cocina abierta, salón-comedor, dormitorio integrado y baño completo. Nada que comprar ni montar.</p>
+                <p className="flex items-start gap-2 text-sm text-gray-700 bg-[#FAFAF8] border border-gray-200 rounded-xl px-4 py-3">
+                  <i className="ri-information-line text-[#D4735E] text-lg leading-none"></i>
+                  <span><strong>No incluido:</strong> la luz y el agua se pagan aparte.</span>
+                </p>
               </div>
 
               <div className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100">

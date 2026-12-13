@@ -37,8 +37,8 @@ export default function CasaBoutiqueCasinoPage() {
     },
     {
       icon: 'ri-price-tag-3-line',
-      title: 'PRECIO FIJO SIN SORPRESAS',
-      description: 'Todo incluido: wifi, suministros, limpieza y mantenimiento'
+      title: 'PRECIO CLARO',
+      description: 'Wifi incluido. Luz y agua aparte'
     },
     {
       icon: 'ri-restaurant-line',
@@ -81,7 +81,7 @@ export default function CasaBoutiqueCasinoPage() {
 
   useSEO({
     title: 'Espinardo Residencia Estudiantes Murcia 2025/2026 Casa Boutique Casino | 4 STANCIAS',
-    description: 'Casa Boutique Casino en Espinardo, Murcia. Residencia para estudiantes curso 2025/2026. Habitaciones individuales, espacios compartidos, patio interior, cerca UM y UCAM. Todo incluido sin sorpresas.',
+    description: 'Casa Boutique Casino en Espinardo, Murcia. Residencia para estudiantes curso 2025/2026. Habitaciones individuales, espacios compartidos, patio interior, cerca UM y UCAM. Wifi incluido.',
     keywords: 'residencia estudiantes murcia, casa estudiantes espinardo, alojamiento universitario murcia, habitacion estudiante murcia 2025, cerca universidad murcia',
     canonical: `${import.meta.env.VITE_SITE_URL || 'https://4stancias.com'}/casa-boutique-casino`,
     schema: combinedSchema
@@ -537,9 +537,9 @@ export default function CasaBoutiqueCasinoPage() {
                 </p>
               </div>
               <div className="bg-white rounded-xl p-6">
-                <h4 className="font-bold text-gray-800 mb-2">Todo incluido, sin sorpresas</h4>
+                <h4 className="font-bold text-gray-800 mb-2">Amueblada y con wifi, sin sorpresas</h4>
                 <p className="text-gray-600 text-sm leading-relaxed">
-                  El precio mensual incluye absolutamente todo: vivienda amueblada, wifi, suministros, limpieza de zonas comunes y mantenimiento. No tienes que preocuparte de facturas, contratos de luz, averías o comprar muebles. Llegas, dejas tu maleta y empiezas a vivir. Eso es el verdadero alquiler flexible.
+                  El precio mensual incluye la vivienda amueblada y el wifi. La luz y el agua se pagan aparte. No tienes que comprar muebles ni contratar internet. Llegas, dejas tu maleta y empiezas a vivir. Eso es el verdadero alquiler flexible.
                 </p>
               </div>
               <div className="bg-white rounded-xl p-6">

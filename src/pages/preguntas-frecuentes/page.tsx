@@ -35,7 +35,7 @@ const faqs: FAQItem[] = [
   {
     category: 'Precios e incluidos',
     question: '¿Qué incluye el precio mensual?',
-    answer: 'El precio incluye todo: vivienda totalmente amueblada y equipada, wifi de alta velocidad, todos los suministros (agua, luz, gas), mantenimiento y limpieza de zonas comunes. Sin sorpresas ni gastos adicionales al final del mes.'
+    answer: 'El precio incluye la vivienda totalmente amueblada y equipada y el wifi de alta velocidad. Los suministros de luz y agua no están incluidos y se pagan aparte.'
   },
   {
     category: 'Precios e incluidos',

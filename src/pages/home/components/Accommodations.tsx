@@ -263,8 +263,8 @@ export default function Accommodations() {
                       <span>Zonas comunes</span>
                     </div>
                     <div className="flex items-center gap-2 text-sm text-gray-700">
-                      <i className="ri-shield-check-line text-[#D4735E]"></i>
-                      <span>Todo incluido</span>
+                      <i className="ri-sofa-line text-[#D4735E]"></i>
+                      <span>Amueblado</span>
                     </div>
                     <div className="flex items-center gap-2 text-sm text-gray-700">
                       <i className="ri-map-pin-line text-[#D4735E]"></i>

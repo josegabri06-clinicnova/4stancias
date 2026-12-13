@@ -58,7 +58,7 @@ export default function FlexLivingConcept() {
                 </li>
                 <li className="flex items-start gap-3">
                   <i className="ri-checkbox-circle-fill text-[#D4735E] text-xl mt-0.5 flex-shrink-0"></i>
-                  <span><strong>Servicios incluidos</strong> en el precio (wifi, mantenimiento, suministros)</span>
+                  <span><strong>Wifi incluido</strong> en el precio (luz y agua aparte)</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <i className="ri-checkbox-circle-fill text-[#D4735E] text-xl mt-0.5 flex-shrink-0"></i>
