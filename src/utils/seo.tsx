@@ -144,7 +144,6 @@ export const generateLocalBusinessSchema = () => ({
   amenityFeature: [
     { '@type': 'LocationFeatureSpecification', name: 'WiFi incluido', value: true },
     { '@type': 'LocationFeatureSpecification', name: 'Totalmente equipado', value: true },
-    { '@type': 'LocationFeatureSpecification', name: 'Suministros incluidos', value: true },
     { '@type': 'LocationFeatureSpecification', name: 'Mascotas permitidas', value: true },
   ],
 });
@@ -222,7 +221,6 @@ export const generateApartmentComplexSchema = (properties: Array<{
   amenityFeature: [
     { '@type': 'LocationFeatureSpecification', name: 'WiFi incluido', value: true },
     { '@type': 'LocationFeatureSpecification', name: 'Totalmente equipado', value: true },
-    { '@type': 'LocationFeatureSpecification', name: 'Suministros incluidos', value: true },
     { '@type': 'LocationFeatureSpecification', name: 'Mascotas permitidas', value: true },
   ],
 });

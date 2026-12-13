@@ -27,7 +27,7 @@ export default function HomePage() {
   const faqSchema = generateFAQSchema([
     {
       question: '¿Qué es Flex Living?',
-      answer: 'Flex Living es un concepto de alojamiento flexible que te permite alquilar viviendas totalmente equipadas por períodos de 1 a 11 meses, sin las complicaciones de un alquiler tradicional. Todo está incluido: muebles, electrodomésticos, wifi, suministros y mantenimiento.',
+      answer: 'Flex Living es un concepto de alojamiento flexible que te permite alquilar viviendas totalmente equipadas por períodos de 1 a 11 meses, sin las complicaciones de un alquiler tradicional. Entras con muebles, electrodomésticos y wifi incluidos; la luz y el agua se pagan aparte.',
     },
     {
       question: '¿Cuánto tiempo puedo quedarme?',
@@ -35,7 +35,7 @@ export default function HomePage() {
     },
     {
       question: '¿Qué incluye el precio?',
-      answer: 'El precio incluye todo: vivienda totalmente amueblada y equipada, wifi de alta velocidad, todos los suministros (agua, luz, gas), mantenimiento y limpieza de zonas comunes. Sin sorpresas ni gastos adicionales.',
+      answer: 'El precio incluye la vivienda totalmente amueblada y equipada y el wifi de alta velocidad. Los suministros de luz y agua no están incluidos y se pagan aparte.',
     },
     {
       question: '¿Dónde están ubicados los alojamientos?',
@@ -55,7 +55,7 @@ export default function HomePage() {
       generateWebSiteSchema(),
       generateWebPageSchema(
         'Alquiler temporal en Murcia | 4 STANCIAS',
-        'Descubre 4 STANCIAS, tu solución de alojamiento flexible en Murcia. Flex Living con contratos de 1 a 11 meses, viviendas totalmente equipadas, servicios incluidos. Ideal para estudiantes, profesionales y nómadas digitales en Murcia.',
+        'Descubre 4 STANCIAS, tu solución de alojamiento flexible en Murcia. Flex Living con contratos de 1 a 11 meses, viviendas totalmente equipadas y wifi incluido. Ideal para estudiantes, profesionales y nómadas digitales en Murcia.',
       ),
       faqSchema,
     ],
@@ -63,7 +63,7 @@ export default function HomePage() {
 
   useSEO({
     title: 'Alquiler temporal en Murcia | 4 STANCIAS',
-    description: 'Descubre 4 STANCIAS, tu solución de alojamiento flexible en Murcia. Flex Living con contratos de 1 a 11 meses, viviendas totalmente equipadas, servicios incluidos. Ideal para estudiantes, profesionales y nómadas digitales en Murcia.',
+    description: 'Descubre 4 STANCIAS, tu solución de alojamiento flexible en Murcia. Flex Living con contratos de 1 a 11 meses, viviendas totalmente equipadas y wifi incluido. Ideal para estudiantes, profesionales y nómadas digitales en Murcia.',
     keywords: 'flex living murcia, alojamiento flexible murcia, alquiler temporal murcia, vivienda estudiantes murcia, alojamiento profesionales murcia',
     canonical: `${import.meta.env.VITE_SITE_URL || 'https://4stancias.com'}/`,
     schema: combinedSchema,
@@ -112,7 +112,7 @@ export default function HomePage() {
                   El alquiler flexible, también conocido como flex living, es la revolución del sector inmobiliario para perfiles no permanentes. A diferencia del alquiler tradicional, que exige fianzas elevadas, contratos de larga duración, garantías bancarias y papeleo interminable, el alquiler flexible de 4 STANCIAS te permite entrar a vivir en cuestión de días con un contrato adaptado a tus necesidades reales. Desde una estancia mínima de un mes hasta casi un año completo, nuestros contratos se ajustan a tu calendario académico, profesional o personal.
                 </p>
                 <p>
-                  Nuestros alojamientos están totalmente equipados: no necesitas comprar muebles, electrodomésticos ni utensilios de cocina. El wifi de alta velocidad, los suministros de agua, luz y gas, la ropa de cama y las toallas están incluidos en el precio mensual. No hay gastos ocultos, no hay sorpresas al final del mes. Solo traes tu maleta y comienzas a disfrutar de tu nueva vida en Murcia desde el primer día.
+                  Nuestros alojamientos están totalmente equipados: no necesitas comprar muebles, electrodomésticos ni utensilios de cocina. El wifi de alta velocidad, la ropa de cama y las toallas están incluidos en el precio mensual; la luz y el agua se pagan aparte. Sin gastos ocultos ni letra pequeña. Solo traes tu maleta y comienzas a disfrutar de tu nueva vida en Murcia desde el primer día.
                 </p>
                 <p>
                   Además, somos pet friendly. Entendemos que tu mascota es parte de tu familia, y la mayoría de nuestros alojamientos admiten perros y gatos previa comunicación. Nuestro equipo de atención personalizada está disponible para resolver cualquier duda antes, durante y después de tu estancia, garantizando una experiencia sin preocupaciones desde el primer contacto hasta la entrega de llaves.

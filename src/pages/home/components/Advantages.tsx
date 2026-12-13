@@ -8,12 +8,12 @@ export default function Advantages() {
     {
       icon: 'ri-service-line',
       title: 'SERVICIOS',
-      description: 'Incluye servicios de mantenimiento, internet, suministros y seguridad. Son viviendas amuebladas y equipadas con todo lo necesario para entrar a vivir.'
+      description: 'Wifi de alta velocidad incluido. Viviendas amuebladas y equipadas con todo lo necesario para entrar a vivir. La luz y el agua se pagan aparte.'
     },
     {
       icon: 'ri-money-euro-circle-line',
       title: 'AHORRO Y CONTROL DE GASTOS',
-      description: 'Es una opción más económica que el alquiler tradicional o la estancia en un hotel. Además al incluir todos los gastos en la misma factura el control del presupuesto es total y sin imprevistos.'
+      description: 'Es una opción más económica que el alquiler tradicional o la estancia en un hotel. Además, no tienes que comprar muebles ni electrodomésticos, y el wifi ya va incluido.'
     },
     {
       icon: 'ri-team-line',

@@ -21,8 +21,8 @@ const STEPS = [
   {
     at: 0.41,
     kicker: '03 · Trabaja y descansa',
-    title: 'Wifi, luz y agua incluidos',
-    text: 'Un rincón de trabajo con wifi de alta velocidad y todos los suministros en una sola cuota.',
+    title: 'Listo para trabajar',
+    text: 'Un rincón de trabajo con wifi de alta velocidad incluido en el precio.',
     icon: 'ri-wifi-line',
   },
   {

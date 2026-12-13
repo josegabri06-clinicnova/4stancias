@@ -14,7 +14,7 @@ export default function Footer() {
               <span className="text-white font-bold text-base md:text-lg tracking-wide ml-1">STANCIAS</span>
             </div>
             <p className="text-white/70 text-sm leading-relaxed">
-              Una nueva forma de habitar en Murcia con flexibilidad, comodidad y servicios todo incluido.
+              Una nueva forma de habitar en Murcia con flexibilidad, comodidad y viviendas listas para entrar a vivir.
             </p>
           </div>
 
