@@ -165,7 +165,7 @@ export default function Accommodations() {
             </div>
           </div>
 
-          {/* Turístico - Vertical Block */}
+          {/* Casa Norias 22 - Media estancia */}
           <div className="lg:col-span-1">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl h-full min-h-[400px] md:min-h-[500px] bg-white hover:shadow-3xl transition-all duration-300">
               <a 
@@ -184,15 +184,15 @@ export default function Accommodations() {
                   <div className="absolute top-4 left-4">
                     <div className="bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-full flex items-center gap-2">
                       <i className="ri-calendar-check-line text-[#D4735E]"></i>
-                      <span className="text-sm font-medium text-gray-800">Por días</span>
+                      <span className="text-sm font-medium text-gray-800">1 a 11 meses</span>
                     </div>
                   </div>
                 </div>
                 <div className="h-2/5 bg-gradient-to-br from-[#F5E6D3] to-[#E8D4BE] p-6 md:p-8 flex flex-col justify-center relative">
                   <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#D4735E] to-[#B85E48]"></div>
-                  <p className="text-[#D4735E] text-xs md:text-sm font-bold mb-2 uppercase tracking-wide">Alojamiento Turístico</p>
+                  <p className="text-[#D4735E] text-xs md:text-sm font-bold mb-2 uppercase tracking-wide">Media estancia</p>
                   <h3 className="text-2xl md:text-3xl font-bold text-gray-800 mb-3 md:mb-4">CASA NORIAS 22</h3>
-                  <p className="text-sm text-gray-600 mb-4">Alquiler por días en el corazón de Murcia</p>
+                  <p className="text-sm text-gray-600 mb-4">Alquiler temporal en el corazón de Murcia</p>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center text-[#D4735E] font-medium group-hover:gap-2 transition-all">
                       <span className="text-sm md:text-base">Descubrir</span>
@@ -234,7 +234,7 @@ export default function Accommodations() {
                       </div>
                       <div className="bg-white/10 backdrop-blur-md px-8 py-4 rounded-2xl border border-white/20">
                         <p className="text-4xl font-bold text-white mb-1">PRÓXIMAMENTE</p>
-                        <p className="text-lg text-white/90 font-medium">Curso 2025/2026</p>
+                        <p className="text-lg text-white/90 font-medium">Disponible a partir de febrero 2027</p>
                       </div>
                     </div>
                   </div>
@@ -247,7 +247,7 @@ export default function Accommodations() {
                     <p className="text-[#D4735E] font-bold text-sm uppercase tracking-wide">Alojamiento para estudiantes</p>
                   </div>
                   <h3 className="text-3xl md:text-4xl font-bold text-gray-800 mb-3 md:mb-4">CASA BOUTIQUE CASINO</h3>
-                  <p className="text-xl md:text-2xl text-[#D4735E] font-semibold mb-4 md:mb-6">INAUGURACIÓN PARA CURSO 2025/2026</p>
+                  <p className="text-xl md:text-2xl text-[#D4735E] font-semibold mb-4 md:mb-6">DISPONIBLE A PARTIR DE FEBRERO 2027</p>
                   <p className="text-base md:text-lg text-gray-700 leading-relaxed mb-6 md:mb-8 max-w-2xl">
                     Una selecta casa de estudiantes diseñada para ofrecer una experiencia de alojamiento cómoda, moderna y sin complicaciones en el corazón de Espinardo.
                   </p>

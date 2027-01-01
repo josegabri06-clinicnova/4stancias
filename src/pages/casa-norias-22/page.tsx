@@ -60,7 +60,7 @@ export default function CasaNorias22Page() {
 
   const propertySchema = generateRealEstateListingSchema({
     name: 'Casa Norias 22 - Alojamiento San Antón Murcia',
-    description: 'Bonita vivienda ideal para una o dos personas en el barrio de San Antón, Murcia. Reformada recientemente y totalmente equipada. Disponible para estancias turísticas.',
+    description: 'Bonita vivienda ideal para una o dos personas en el barrio de San Antón, Murcia. Reformada recientemente y totalmente equipada. Alquiler temporal de media estancia.',
     price: 'Consultar',
     address: 'Barrio de San Antón, Murcia',
     latitude: '37.9922',
@@ -73,17 +73,17 @@ export default function CasaNorias22Page() {
     '@graph': [
       generateOrganizationSchema(),
       generateWebPageSchema(
-        'San Antón Alojamiento Turístico Murcia Casa Norias 22 | 4 STANCIAS',
-        'Casa Norias 22 en San Antón, Murcia. Apartamento reformado para 1-2 personas, totalmente equipado, a 10 minutos del centro. Ideal para estancias turísticas. Reserva en Idealista o contacta directamente.'
+        'San Antón Alquiler Temporal Murcia Casa Norias 22 | 4 STANCIAS',
+        'Casa Norias 22 en San Antón, Murcia. Apartamento reformado para 1-2 personas, totalmente equipado, a 10 minutos del centro. Alquiler temporal de 1 a 11 meses. Reserva en Idealista o contacta directamente.'
       ),
       propertySchema,
     ],
   };
 
   useSEO({
-    title: 'San Antón Alojamiento Turístico Murcia Casa Norias 22 | 4 STANCIAS',
-    description: 'Casa Norias 22 en San Antón, Murcia. Apartamento reformado para 1-2 personas, totalmente equipado, a 10 minutos del centro. Ideal para estancias turísticas. Reserva en Idealista o contacta directamente.',
-    keywords: 'casa norias 22 murcia, alojamiento san anton murcia, apartamento turistico murcia, idealista murcia, alquiler dias murcia',
+    title: 'San Antón Alquiler Temporal Murcia Casa Norias 22 | 4 STANCIAS',
+    description: 'Casa Norias 22 en San Antón, Murcia. Apartamento reformado para 1-2 personas, totalmente equipado, a 10 minutos del centro. Alquiler temporal de 1 a 11 meses. Reserva en Idealista o contacta directamente.',
+    keywords: 'casa norias 22 murcia, alojamiento san anton murcia, alquiler temporal murcia, media estancia murcia, idealista murcia',
     canonical: `${import.meta.env.VITE_SITE_URL || 'https://4stancias.com'}/casa-norias-22`,
     schema: combinedSchema,
   });
@@ -302,7 +302,7 @@ export default function CasaNorias22Page() {
               <div className="lg:col-span-1">
                 <div className="sticky top-24 bg-white rounded-3xl shadow-xl p-8">
                   <div className="mb-6">
-                    <p className="text-sm text-gray-600 mb-2">Alquiler por días</p>
+                    <p className="text-sm text-gray-600 mb-2">Alquiler temporal · 1 a 11 meses</p>
                     <p className="text-4xl font-bold text-[#D4735E]">Consultar</p>
                   </div>
 
@@ -317,7 +317,7 @@ export default function CasaNorias22Page() {
                   <div className="mb-6 p-4 bg-[#F5E6D3] rounded-xl">
                     <p className="text-sm text-gray-700">
                       <i className="ri-information-line text-[#D4735E] mr-2"></i>
-                      Disponible para estancias turísticas de corta duración
+                      Alquiler de media estancia. Solo te pediremos el motivo de tu estancia, que deberá ser diferente al turístico (trabajo, estudios, prácticas…).
                     </p>
                   </div>
 
