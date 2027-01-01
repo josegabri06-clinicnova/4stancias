@@ -71,7 +71,7 @@ export default function CasaBoutiqueCasinoPage() {
 
   const webPageSchema = generateWebPageSchema(
     'Casa Boutique Casino - Residencia Estudiantes Espinardo Murcia',
-    'Casa Boutique Casino en Espinardo, Murcia. Residencia para estudiantes curso 2025/2026. Habitaciones individuales, espacios compartidos, patio interior, cerca UM y UCAM.'
+    'Casa Boutique Casino en Espinardo, Murcia. Residencia para estudiantes disponible a partir de febrero 2027. Habitaciones individuales, espacios compartidos, patio interior, cerca UM y UCAM.'
   );
 
   const combinedSchema = {
@@ -80,8 +80,8 @@ export default function CasaBoutiqueCasinoPage() {
   };
 
   useSEO({
-    title: 'Espinardo Residencia Estudiantes Murcia 2025/2026 Casa Boutique Casino | 4 STANCIAS',
-    description: 'Casa Boutique Casino en Espinardo, Murcia. Residencia para estudiantes curso 2025/2026. Habitaciones individuales, espacios compartidos, patio interior, cerca UM y UCAM. Wifi incluido.',
+    title: 'Espinardo Residencia Estudiantes Murcia Casa Boutique Casino | 4 STANCIAS',
+    description: 'Casa Boutique Casino en Espinardo, Murcia. Residencia para estudiantes disponible a partir de febrero 2027. Habitaciones individuales, espacios compartidos, patio interior, cerca UM y UCAM. Wifi incluido.',
     keywords: 'residencia estudiantes murcia, casa estudiantes espinardo, alojamiento universitario murcia, habitacion estudiante murcia 2025, cerca universidad murcia',
     canonical: `${import.meta.env.VITE_SITE_URL || 'https://4stancias.com'}/casa-boutique-casino`,
     schema: combinedSchema
@@ -198,9 +198,9 @@ export default function CasaBoutiqueCasinoPage() {
           <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/40 to-black/60"></div>
         </div>
 
-        <div className="absolute top-24 right-8">
-          <span className="px-6 py-3 bg-[#FFC107] text-gray-800 rounded-full text-sm font-bold shadow-lg">
-            PRÓXIMAMENTE - CURSO 2025/2026
+        <div className="absolute top-24 inset-x-4 flex justify-center md:inset-x-auto md:right-8">
+          <span className="px-5 py-2.5 md:px-6 md:py-3 bg-[#FFC107] text-gray-800 rounded-2xl md:rounded-full text-xs md:text-sm font-bold shadow-lg text-center leading-snug">
+            PRÓXIMAMENTE · DISPONIBLE A PARTIR DE FEBRERO 2027
           </span>
         </div>
 
@@ -216,7 +216,7 @@ export default function CasaBoutiqueCasinoPage() {
       <section className="py-32 px-6 bg-white">
         <div className="max-w-6xl mx-auto text-center">
           <p className="text-2xl text-gray-700 leading-relaxed mb-8">
-            Te presentamos CASA BOUTIQUE CASINO. Una selecta casa de estudiantes que será inaugurada en el próximo curso 2025/2026.
+            Te presentamos CASA BOUTIQUE CASINO. Una selecta casa de estudiantes que estará disponible a partir de febrero de 2027.
           </p>
           <p className="text-xl text-gray-600 leading-relaxed">
             CASA BOUTIQUE CASINO es una vivienda "diferente" diseñada para ofrecer a los estudiantes una experiencia de alojamiento cómoda, moderna y sin complicaciones.
@@ -464,7 +464,7 @@ export default function CasaBoutiqueCasinoPage() {
       {/* CTA Section */}
       <section id="contacto" className="py-32 px-6 bg-gradient-to-r from-[#D4735E] to-[#C26550]">
         <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-5xl font-serif text-white mb-6">¿Interesado en reservar para el curso 2025/2026?</h2>
+          <h2 className="text-5xl font-serif text-white mb-6">¿Te interesa reservar a partir de febrero de 2027?</h2>
           <p className="text-xl text-white/90 mb-12">
             Contacta con nosotros para más información y reserva tu plaza
           </p>
